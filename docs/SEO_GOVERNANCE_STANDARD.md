@@ -1,5 +1,5 @@
 # SEO Governance – unclπ ai
-Version 0.1 | 2026-12-15 | Pre-launch
+Version 0.2 | 2026-12-15 | Pre-launch
 
 ## Binding rules
 - Preserve the intentional noindex,nofollow until explicit launch approval. This is not access control; public PDFs and assets may be discoverable independently. Never use robots.txt blocking as a substitute for noindex.
@@ -17,3 +17,6 @@ Root index.html: single H1, static HTML content, German language, anchor-based b
  
 ## Next implementation stages
 Build unique service and publication landing pages only where content supports distinct intent. Validate European keyword demand per language and market before finalizing copy. Use real approved social image and favicon. Establish author/source/date information for publications, appropriate entity markup, and automated checks for broken links, duplicate metadata, indexing directives and locale consistency. Keep this standard versioned and update after material changes.
+
+## Brand identity and search variants
+Primary name: unclπ ai. Established ASCII alternative: unclP.ai. Treat both as one entity; use WebSite.name and alternateName, and natural visible references. Research unclp ai and unclp consulting as query variants, not separate brands. The ASCII alternative is not a verified domain; retain the actual canonical URL. Validate JSON-LD extraction and CSP compatibility before release. Avoid keyword stuffing.
