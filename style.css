@@ -329,3 +329,16 @@ footer { padding-block:2em; font-size:.95rem }
 #catalog ul{padding:0;list-style:none;margin:0}
 #catalog a{display:block;color:var(--cyan);text-decoration:underline;padding:.55rem 0}
 #catalog li+li{border-top:1px solid var(--rule)}
+
+#portfolio li a{display:inline-block;max-width:100%;padding:.28rem 0;color:var(--cyan);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;line-height:1.5}
+#portfolio li a:hover{text-decoration-thickness:2px}
+#portfolio a:focus-visible,#credential :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+#credential{margin:auto;padding:1rem;max-height:94dvh;width:min(94vw,65rem);border-radius:1rem;color:var(--ink);overflow:auto}
+#credential button{background:var(--bg);color:var(--cyan);font:inherit;padding:.45rem .8rem;border:1px solid currentColor;border-radius:.65rem;min-height:44px;width:auto;cursor:pointer}
+#credential h3{margin:.5rem 0;font-size:1.1rem}
+#credential .controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem}
+#credential input{vertical-align:middle;min-height:44px}
+#credential a{font-size:1rem;color:var(--cyan);text-decoration:underline}
+#credential .paper{overflow:auto;max-height:65dvh;background:white}
+#credential img{display:block;max-width:none;height:auto}
+@media(pointer:coarse){#portfolio li a{min-height:44px;padding-block:.6rem}}
