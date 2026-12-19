@@ -112,6 +112,10 @@ for (const link of picker.querySelectorAll('a[hreflang]')){
     if($('#remember-language').checked)rememberLanguage(link.hreflang);
     if(link.hreflang==='de' && !preferences.get())dest.search='?lang=de';
     dest.hash=location.hash;
+    if (dest.hash === '#consulting') {
+      const current = document.querySelector('.route-points [aria-pressed="true"]');
+      if (current && /^[1-6]$/.test(current.textContent)) dest.searchParams.set('step',current.textContent);
+    }
     e.preventDefault();
     location.assign(dest);
   });

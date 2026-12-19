@@ -22,12 +22,19 @@
     const name = point.cloneNode(false);
     name.removeAttribute('aria-label');
     name.textContent = label;
-    point.onclick = name.onclick = () => select(i);
+    point.onclick = name.onclick = () => {
+      select(i);
+      const url = new URL(location.href);
+      url.searchParams.set('step', String(i+1));
+      url.hash = 'consulting';
+      try { history.replaceState(history.state, '', url); } catch {}
+    };
     layer.append(point);
     li.replaceChildren(name);
     buttons.push([point, name]);
   });
-  select(0);
+  const step = new URLSearchParams(location.search).get('step');
+  select(/^[1-6]$/.test(step) ? Number(step)-1 : 0);
   route.classList.add('interactive');
   route.querySelector('.route-info').setAttribute('aria-live', 'polite');
 })();
