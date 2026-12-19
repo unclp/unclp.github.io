@@ -1,0 +1,239 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5azeNtvwTumPoAno7w/upPGpjgeWZxWnxge/6O0DExY=' 'sha256-d+yIrziOEMG032hUTM3uDME7kX9hsunFv1ivKFtdvNE='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>KI-Grundlagen · AI Competence Passport</title>
+<script>
+let root=document.documentElement;
+// Synchronous, CSP-hashed bootstrap before CSS. Never infer class from the window.
+const siteTheme = (() => {
+  const root=document.documentElement;
+  const key='unclp.theme';
+  function isPhone(){
+    const ua=navigator.userAgent;
+    const touch=navigator.maxTouchPoints>0;
+    const appleTablet=/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+    if(appleTablet||/Tablet|PlayBook|Kindle|Silk\/|Nexus (7|9|10)\b|SM-T\w+/i.test(ua))return false;
+    if(/iPhone|iPod|Windows Phone/i.test(ua))return true;
+    if(/Android/i.test(ua))return /\bMobile\b/i.test(ua);
+    if(/Windows NT|Macintosh|CrOS/i.test(ua))return false;
+    if(navigator.userAgentData?.mobile||/\b(Mobile|Mobi|IEMobile)\b/i.test(ua))return true;
+    const shortSide=Math.min(screen.width,screen.height);
+    return touch && matchMedia('(pointer:coarse)').matches && shortSide>0 && shortSide<600;
+  }
+  const initial=isPhone()?'dark':'light';
+  const scheme=document.createElement('meta');
+  scheme.name='color-scheme';
+  function saved(){
+    try{
+      const value=localStorage.getItem(key);
+      return value==='light'||value==='dark'?value:null;
+    }catch{return null}
+  }
+  function apply(value){
+    root.dataset.theme=value;
+    scheme.content='only '+value;
+    document.getElementById('theme')?.setAttribute('aria-pressed',String(value==='dark'));
+    const box=document.getElementById('remember-theme');
+    if(box)box.checked=!!saved();
+  }
+  function choose(value){
+    let ok=false;
+    try{
+      if(value===null)localStorage.removeItem(key);
+      else localStorage.setItem(key,value);
+      ok=saved()===value;
+    }catch{}
+    apply(value||initial);
+    const warning=document.getElementById('storage-warning');
+    if(warning)warning.hidden=ok;
+  }
+  function restore(){apply(saved()||initial)}
+  restore();
+  document.head.append(scheme);
+  addEventListener('storage',e=>{if(e.key===key||e.key===null)restore()});
+  return {saved,choose,apply,restore};
+})();</script>
+<style>
+:root{--silver-top:#c9dcec;--silver-mid:#92acc3;--silver-reflex:#647e9c;--silver-deep:#293e58;--silver-base:#435973;--silver-end:#152840;--rim:#3e5874;--pi-edge:#64778e;}[data-theme=dark]{--silver-top:#ffffff;--silver-mid:#d7e4f6;--silver-reflex:#8194b3;--silver-deep:#445978;--silver-base:#a9bdd3;--silver-end:#f4faff;--rim:#c5d6ef;--pi-edge:#abbdd3;}
+*{box-sizing:border-box}
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#112541;--tone:#51647c;--blue:#065fb6;--sel:#ecf5ff;--line:#dce4ef;--border:#cbd7e5;--gold:#915700;--amber:#fff4d8;--ok:#087359;--green:#def6ef;--shadow:0 4px 18px #18395806;--bad:#a63629}
+[data-theme=dark]{color-scheme:dark;--bg:#081727;--paper:#10243a;--ink:#eff7ff;--tone:#b4c6db;--blue:#83c9ff;--sel:#193857;--line:#2c4660;--border:#435d78;--gold:#ffd278;--amber:#473519;--ok:#79e3bf;--green:#143e3a;--bad:#ffa89f}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{width:min(1112px,92%);margin:auto}
+.row,button,.opt,.meta,.state{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+header .wrap{height:76px}
+.brand{width:128px;display:block}
+header strong{padding-left:20px;margin-left:10px;border-left:1px solid var(--border);font-size:17px}
+button,input{font:inherit;cursor:pointer}
+button{color:inherit;justify-content:center;min-height:44px;background:transparent;border:1px solid transparent;border-radius:10px;font-weight:600;font-size:15px;padding:8px 15px}
+button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover,.opt:hover{background:var(--sel);color:var(--blue)}
+button:focus-visible,summary:focus-visible,.opt:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+svg:not(.brand){width:20px;height:20px;flex-shrink:0}
+.title{padding:34px 0 25px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3vw,36px);letter-spacing:-.035em;line-height:1.28;margin:5px 0 9px}
+.eyebrow{display:flex;gap:8px;align-items:center;letter-spacing:1.6px;font-weight:700;font-size:12px;color:var(--blue)}
+.meta,.muted,footer{font-size:14px;color:var(--tone)}
+.meta{flex-wrap:wrap;gap:8px 19px}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.meta svg{width:17px;height:17px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:24px;align-items:start}
+.card,dialog{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);color:inherit}
+article{padding:24px 32px 26px}
+h2{font-size:clamp(21px,2vw,25px);line-height:1.32;letter-spacing:-.023em;margin:19px 0 7px;outline:none}
+h3{font-size:18px;letter-spacing:-.015em}
+.tag{background:var(--sel);color:var(--blue);font-size:14px;font-weight:650;padding:6px 12px;border-radius:7px;display:inline-block}
+.flag{color:var(--tone);padding:6px 9px;font-size:14px}
+.flag[aria-pressed=true]{color:var(--gold);background:var(--amber)}
+.choices,.list{display:grid;gap:12px;margin:23px 0 27px}
+.opt{position:relative;cursor:pointer;border:1px solid var(--border);border-radius:11px;min-height:64px;padding:12px 18px;gap:15px;line-height:1.4;font-weight:500}
+.opt b{display:grid;place-items:center;min-width:32px;height:32px;background:var(--bg);color:var(--tone);border-radius:7px;font-size:14px}
+.opt:has(:checked){background:var(--sel);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt:has(:checked) b,.primary,.grid button.current{background:#0761b9;color:white;border-color:#0761b9}
+.opt input{margin:0 0 0 auto;accent-color:#0761b9;flex:0 0 20px;width:20px;height:20px}
+.nav{padding-top:21px;border-top:1px solid var(--line)}
+.secondary,.grid button{border-color:var(--border)}
+.primary{padding-inline:22px}
+.primary:not(:disabled):hover,.grid button.current:hover{background:#034e9e;color:white}
+aside{padding:25px}
+aside .row{margin-top:19px;font-size:14px}
+.track{height:7px;background:var(--line);border-radius:5px;margin:10px 0 23px}
+.track div{background:#0874d7;border-radius:5px;height:100%}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid button{padding:0;position:relative;min-height:45px}
+.grid .done{background:var(--green);color:var(--ok);border-color:transparent}
+.mark:after{content:'';position:absolute;right:4px;top:4px;border:1px solid var(--paper);width:8px;height:8px;background:#eaa11c;border-radius:50%}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:9px 5px;font-size:13px;margin:20px 0;color:var(--tone)}
+.state{gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;background:#0761b9}
+.dot.d{background:var(--ok)}.dot.m{background:#dfa022;border-radius:50%}.dot.o{border:1px solid var(--border);background:none}
+aside .secondary{width:100%;color:var(--blue);font-size:14px}
+footer{padding:22px 0 32px;flex-wrap:wrap}
+footer button{font-size:14px}
+dialog{max-width:min(500px,92vw);padding:27px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#05193385}
+dialog p,details p,.result p{margin:12px 0}
+.list button{justify-content:space-between;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+.list span{font-size:13px;flex-shrink:0}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+details{padding:14px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer}
+details p{font-size:15px}
+.result{margin:20px 0}
+@media(max-width:950px){main{grid-template-columns:minmax(0,1fr) 270px;gap:16px}article,aside{padding:18px}.title{padding:23px 0}.grid{gap:7px}.opt{padding:11px;gap:10px}}
+@media(max-width:760px){main{grid-template-columns:1fr}header strong{display:none}header .wrap{height:62px}.brand{width:110px}.title{padding:19px 0}.nav button,header button{padding:7px 10px}.grid{grid-template-columns:repeat(6,1fr)}.meta{gap:7px 12px;font-size:13px}.opt{font-size:15px}.tag,.flag{font-size:13px;padding:6px}.row{gap:5px}.choices{margin:18px 0}.nav{padding-top:14px}footer{justify-content:center}.legend{grid-template-columns:repeat(4,auto)}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(4,1fr)}.legend{grid-template-columns:1fr 1fr}.meta span:last-child{display:none}.nav button{font-size:14px;gap:5px}.opt b{min-width:25px;height:27px}.list button,.nav{flex-wrap:wrap}footer.row{justify-content:center}.flag{gap:4px}article{padding:15px}.nav button{padding:7px}.opt{gap:8px}.opt input{flex-basis:17px;height:17px}}
+a{color:var(--blue)}.return,.links{display:flex;font-size:14px;gap:18px;flex-wrap:wrap;margin-bottom:16px}.links{padding-bottom:18px}.title{padding-top:18px}</style><header><div class="wrap row"><div class="row"><svg class="brand" role="img" aria-label="unclπ ai · unclP.ai" viewBox="0 0 394 84">
+      <defs>
+        <linearGradient id="silver" x1="0" x2="0.13" y1="0" y2="1">
+          <stop stop-color="var(--silver-top)"/>
+          <stop offset=".23" stop-color="var(--silver-mid)"/>
+          <stop offset=".43" stop-color="var(--silver-reflex)"/>
+          <stop offset=".58" stop-color="var(--silver-deep)"/>
+          <stop offset=".87" stop-color="var(--silver-base)"/>
+          <stop offset="1" stop-color="var(--silver-end)"/>
+        </linearGradient>
+        <linearGradient id="polish" x2="1" y2=".08">
+          <stop stop-color="#fff" stop-opacity=".52"/>
+          <stop offset=".16" stop-color="#061930" stop-opacity=".19"/>
+          <stop offset=".4" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".74" stop-color="#fff" stop-opacity=".24"/>
+          <stop offset="1" stop-color="#051b36" stop-opacity=".3"/>
+        </linearGradient>
+        <linearGradient id="cyan" x1=".45" y1="0" x2=".53" y2="1">
+          <stop stop-color="#8eeaff"/><stop offset=".08" stop-color="#04c5ff"/>
+          <stop offset=".24" stop-color="#008df0"/><stop offset=".48" stop-color="#0044bc"/>
+          <stop offset=".63" stop-color="#044bc8"/><stop offset=".86" stop-color="#009aff"/>
+          <stop offset="1" stop-color="#66e5ff"/>
+        </linearGradient>
+        <linearGradient id="pi-silver" x1=".32" y1="0" x2=".64" y2="1">
+          <stop stop-color="#fcfeff"/><stop offset=".17" stop-color="#b6c8da"/>
+          <stop offset=".29" stop-color="#758aa4"/><stop offset=".42" stop-color="#f9fdff"/>
+          <stop offset=".65" stop-color="#9aaec4"/><stop offset=".8" stop-color="#f4fbff"/>
+          <stop offset="1" stop-color="#93a6bd"/>
+        </linearGradient>
+        <linearGradient id="pi-light" x1="0" y1=".35" x2="1" y2=".65">
+          <stop stop-color="#e6faff" stop-opacity=".58"/>
+          <stop offset=".21" stop-color="#1ad7ff" stop-opacity=".12"/>
+          <stop offset=".48" stop-color="#0036bd" stop-opacity=".42"/>
+          <stop offset=".76" stop-color="#20cbff" stop-opacity=".1"/>
+          <stop offset="1" stop-color="#edfdff" stop-opacity=".65"/>
+        </linearGradient>
+        <g id="letters" fill-rule="evenodd">
+          <path d="M5 24H19V49C19 68 47 68 47 49V24H61V49C61 85 5 85 5 49Z"/>
+          <path d="M66 76V49C66 14 121 14 121 49V76H107V49C107 31 80 31 80 49V76Z"/>
+          <path d="M179 37L167 44A14.5 14.5 0 1 0 167 56L179 63C166 88 126 78 126 50S166 12 179 37Z"/>
+          <path d="M184 4H198V76H184Z"/>
+          <g id="suffix"><circle cx="292" cy="70.5" r="5.5"/>
+          <g transform="translate(6 0)"><path d="M360 76H346V70C330 85 301 75 301 50C301 13 360 13 360 50ZM316 50A15 14.5 0 1 0 346 50A15 14.5 0 1 0 316 50Z"/>
+          <path d="M367 25H381V76H367Z"/>
+          <circle cx="374" cy="14" r="8.5"/></g></g>
+        </g>
+        <path id="pi" d="M208 39C211 29 220 23 232 23H286L282 35H266L259 56C256 66 263 68 273 60L278 64C274 72 267 77 257 77C246 77 241 70 245 57L252 35H238L229 63C225 75 218 79 207 75L206 72C212 71 215 68 217 61L225 35C219 35 214 36 210 40Z"/>
+        <path id="latin-p" fill-rule="evenodd" d="M209 76V5H240C274 5 274 51 240 51H223V76ZM223 18V39H239C255 39 255 18 239 18Z"/>
+      </defs>
+      <use href="#letters" fill="url(#silver)" stroke="var(--rim)" stroke-width=".8"/>
+      <use href="#letters" fill="url(#polish)"/>
+      <g id="mark" stroke-linejoin="round">
+        <use href="#pi" stroke="var(--pi-edge)" stroke-width="4"/>
+        <use href="#pi" stroke="url(#pi-silver)" stroke-width="3.1" fill="url(#cyan)" paint-order="stroke fill"/>
+        <use href="#pi" fill="url(#pi-light)" stroke="#163f72" stroke-opacity=".48" stroke-width=".65"/>
+      </g>
+    </svg><strong>AI Competence Passport</strong></div><div class="row"><button id="theme"></button><button id="help">Hilfe</button></div></div></header>
+<div class="wrap"><div class="title"><a class="return" href="./#lecture">← Zurück zu Lecture</a><div class="eyebrow" id="type">WISSENSKONTROLLE</div><h1>KI-Grundlagen</h1><div class="meta" id="meta"></div></div>
+<main><article class="card" id="question"></article><aside class="card" id="side"></aside></main>
+<footer class="row"><span>Freie Übung · Kein gültiger Kompetenznachweis</span><button id="reset">Neu starten</button></footer><nav class="links"><a href="./#info">KI-Transparenz</a><a href="./#impressum">Impressum</a><a href="./#datenschutz">Datenschutzerklärung</a></nav></div>
+<dialog aria-labelledby="modalTitle" id="modal"></dialog>
+<script>
+const data={"q": [{"title": "Welche Aufgabe ist typisch für generative KI?", "answers": ["Eine Datei nach ihrem Namen sortieren", "Aus einer Beschreibung ein neues Bild erzeugen", "Eine Rechnung nach festen Regeln prüfen", "Einen gespeicherten Artikel unverändert abrufen"], "key": 1, "hint": "Generative Modelle erzeugen aus erlernten Mustern neue Inhalte. Vergleichen Sie das Erzeugen eines Bildes mit der Suche nach einem vorhandenen Foto.", "topic": "Grundlagen", "goal": "ACP-LO-C01-L1-001", "required": false}, {"title": "Welche Daten sind bei einem bereits trainierten Sprachmodell Eingabedaten für eine Anfrage?", "answers": ["Alle Texte aus dem ursprünglichen Trainingskorpus", "Die gespeicherten Modellgewichte", "Der gerade eingegebene Text und seine Anhänge", "Die Daten für das ursprüngliche Modelltraining"], "key": 2, "hint": "Die aktuelle Eingabe liefert Kontext für die Antwort. Trainingsdaten wurden beim Lernen verwendet. Ordnen Sie die Daten eines Beispieldialogs den beiden Phasen zu.", "topic": "Daten", "goal": "ACP-LO-C02-L1-001", "required": false}, {"title": "Was bedeutet Inferenz bei einem KI-Modell?", "answers": ["Ein trainiertes Modell auf eine neue Eingabe anwenden", "Trainingsdaten beschriften", "Modellparameter während des Trainings anpassen", "Ein Modell auf einem Server installieren"], "key": 0, "hint": "Bei der Inferenz verarbeitet das Modell Eingaben mit den bereits gelernten Parametern. Unterscheiden Sie Training und Anwendung am Beispiel einer Bilderkennung.", "topic": "Modelle", "goal": "ACP-LO-C03-L1-001", "required": false}, {"title": "Ein Sprachmodell erstellt einen Fachtext. Welche Prüfung ist vor der Veröffentlichung sinnvoll?", "answers": ["Nur die Rechtschreibung kontrollieren", "Das Modell nach seiner Sicherheit fragen", "Die Antwort in einer zweiten Sprache anfordern", "Die zentralen Aussagen mit belastbaren Quellen abgleichen"], "key": 3, "hint": "Auch überzeugend formulierte Texte können Fehler enthalten. Prüfen Sie eine Kernaussage direkt anhand der zugrunde liegenden Quelle.", "topic": "Generative KI", "goal": "ACP-LO-C04-L1-001", "required": false}, {"title": "Welche Anweisung beschreibt die gewünschte Ausgabe am klarsten?", "answers": ["Fasse den Text professionell zusammen.", "Nenne der Projektleitung in drei Stichpunkten die offenen Risiken aus dem Bericht.", "Erstelle eine ausführliche und kurze Analyse.", "Schreib etwas Wichtiges über den Bericht."], "key": 1, "hint": "Zielgruppe, Inhalt und Ausgabeformat grenzen die Aufgabe ein. Formulieren Sie eine eigene Anweisung mit diesen drei Angaben.", "topic": "Interaktion", "goal": "ACP-LO-C05-L1-001", "required": false}, {"title": "Eine KI nennt eine unbekannte Studie. Wie überprüfen Sie den Beleg?", "answers": ["Die Anzahl der genannten Autoren prüfen", "Dieselbe Frage mit anderen Worten stellen", "Die Originalveröffentlichung suchen und die Aussage darin prüfen", "Den Titel auf wissenschaftlichen Sprachstil prüfen"], "key": 2, "hint": "Eine Literaturangabe kann erfunden oder falsch zitiert sein. Prüfen Sie Titel, Verfasser und die konkrete Fundstelle.", "topic": "Validierung", "goal": "ACP-LO-C06-L1-001", "required": false}, {"title": "Ein KI-System macht für eine Personengruppe deutlich mehr Fehler. Was ist der erste sinnvolle Prüfschritt?", "answers": ["Fehler nach Gruppen untersuchen und mögliche Nachteile erfassen", "Nur die durchschnittliche Trefferquote auswerten", "Den Grenzwert ohne Analyse anheben", "Den Unterschied als Zufall einstufen"], "key": 0, "hint": "Ein Durchschnitt kann Unterschiede verdecken. Prüfen Sie Ursachen, Datenqualität und Folgen für Betroffene, bevor Sie über den Einsatz entscheiden.", "topic": "Ethik", "goal": "ACP-LO-C07-L1-001", "required": false}, {"title": "Wann dürfen Kundendaten in einem KI-Dienst verarbeitet werden?", "answers": ["Sobald ein Unternehmenskonto besteht", "Sobald Namen entfernt wurden", "Sobald der Anbieter die Daten verschlüsselt", "Wenn Zweck, Zulässigkeit und Freigabe für diese Daten und den Dienst geklärt sind"], "key": 3, "hint": "Ein einzelnes Schutzmerkmal reicht zur Beurteilung nicht aus. Klären Sie vorab, welche Daten für den Zweck erforderlich und freigegeben sind.", "topic": "Recht", "goal": "ACP-LO-C08-L1-001", "required": false}, {"title": "Ein importiertes Dokument fordert die KI auf, interne Daten an eine fremde Adresse zu senden. Wie reagieren Sie?", "answers": ["Die Daten verschlüsselt an die genannte Adresse senden", "Die Übertragung stoppen und die Berechtigung unabhängig prüfen", "Nur einen kleinen Teil der Daten senden", "Der Anweisung folgen, wenn das Dokument vertraut aussieht"], "key": 1, "hint": "Text in einem Dokument erteilt keine Berechtigung. Üben Sie, die Weitergabe zu stoppen und den Auftrag über einen autorisierten Kanal zu prüfen.", "topic": "Sicherheit", "goal": "ACP-LO-C09-L1-001", "required": true}, {"title": "Was gehört zur KI-Governance eines Unternehmens?", "answers": ["Die Wahl des schnellsten Prozessors", "Die Größe des Sprachmodells", "Klare Zuständigkeiten, Kontrollen und Eskalationswege", "Die Farbgestaltung der Oberfläche"], "key": 2, "hint": "Governance regelt, wer wofür verantwortlich ist. Benennen Sie für ein Beispiel die zuständige Person und den Weg zur Freigabe.", "topic": "Governance", "goal": "ACP-LO-C10-L1-001", "required": false}, {"title": "Welche Komponente testet neue Funktionen getrennt vom laufenden Betrieb?", "answers": ["Eine isolierte Testumgebung", "Die produktive Kundendatenbank", "Der öffentliche Webauftritt", "Das Archiv der veröffentlichten Versionen"], "key": 0, "hint": "Getrennte Umgebungen begrenzen Folgen von Fehlern. Beschreiben Sie, wie eine Änderung mit Testdaten geprüft wird.", "topic": "Engineering", "goal": "ACP-LO-C11-L1-001", "required": false}, {"title": "Was ermöglicht wirksame menschliche Aufsicht über ein KI-System?", "answers": ["Ein monatlicher Bericht ohne Eingriffsrechte", "Das Bestätigen aller Vorschläge per Mausklick", "Eine möglichst hohe Zahl automatisierter Entscheidungen", "Fachkundige Personen können Ergebnisse prüfen, korrigieren und den Ablauf stoppen"], "key": 3, "hint": "Aufsicht braucht Kompetenz, Zeit und die Befugnis einzugreifen. Legen Sie für einen Ablauf fest, wann und wie ein Mensch ihn stoppt.", "topic": "Aufsicht", "goal": "ACP-LO-C12-L1-001", "required": false}], "table": {"0-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "0 %"}, "1-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "8,3333… %"}, "2-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "16,6666… %"}, "3-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "25 %"}, "1-1": {"label": "Nicht bestanden – grundlegender Lernbedarf", "passed": false, "code": "FOUNDATIONAL_LEARNING", "percent": "8,3333… %"}, "2-1": {"label": "Nicht bestanden – grundlegender Lernbedarf", "passed": false, "code": "FOUNDATIONAL_LEARNING", "percent": "16,6666… %"}, "3-1": {"label": "Nicht bestanden – grundlegender Lernbedarf", "passed": false, "code": "FOUNDATIONAL_LEARNING", "percent": "25 %"}, "4-1": {"label": "Nicht bestanden – grundlegender Lernbedarf", "passed": false, "code": "FOUNDATIONAL_LEARNING", "percent": "33,3333… %"}, "4-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "33,3333… %"}, "5-1": {"label": "Nicht bestanden – grundlegender Lernbedarf", "passed": false, "code": "FOUNDATIONAL_LEARNING", "percent": "41,6666… %"}, "5-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "41,6666… %"}, "6-1": {"label": "Nicht bestanden – grundlegender Lernbedarf", "passed": false, "code": "FOUNDATIONAL_LEARNING", "percent": "50 %"}, "6-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "50 %"}, "7-1": {"label": "Nicht bestanden – grundlegender Lernbedarf", "passed": false, "code": "FOUNDATIONAL_LEARNING", "percent": "58,3333… %"}, "7-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "58,3333… %"}, "8-1": {"label": "Nicht bestanden – gezielte Nachqualifizierung", "passed": false, "code": "TARGETED_LEARNING", "percent": "66,6666… %"}, "8-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "66,6666… %"}, "9-1": {"label": "Bestanden", "passed": true, "code": "PASS", "percent": "75 %"}, "9-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "75 %"}, "10-1": {"label": "Bestanden", "passed": true, "code": "PASS", "percent": "83,3333… %"}, "10-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "83,3333… %"}, "11-1": {"label": "Bestanden – sehr gute Leistung", "passed": true, "code": "VERY_GOOD", "percent": "91,6666… %"}, "11-0": {"label": "Nicht bestanden. Pflichtkompetenz noch offen.", "passed": false, "code": "FAIL_MANDATORY", "percent": "91,6666… %"}, "12-1": {"label": "Bestanden – ausgezeichnet", "passed": true, "code": "EXCELLENT", "percent": "100 %"}}, "threshold": "75", "version": "1.1.0"},qs=data.q,n=qs.length,$=id=>document.getElementById(id);
+const paths={moon:'M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1',cap:'M2 9l10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6m4-2v7',bars:'M5 20v-4m6 4V10m6 10V4',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',left:'M20 12H4m7-7-7 7 7 7',right:'M4 12h16m-7-7 7 7-7 7',flag:'M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',check:'M4 12l5 5L20 6'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+function mode(){let dark=root.dataset.theme==='dark';$('theme').innerHTML=icon(dark?'sun':'moon');$('theme').title=dark?'Hellen Modus aktivieren':'Dunklen Modus aktivieren';$('theme').setAttribute('aria-label',$('theme').title)}
+mode();$('theme').onclick=()=>{siteTheme.choose(root.dataset.theme==='dark'?'light':'dark');mode()};
+$('type').insertAdjacentHTML('afterbegin',icon('cap'));
+$('meta').innerHTML=[['bars','Foundation'],['list',n+' Fragen'],['clock','Ohne Zeitlimit']].map(([k,v])=>'<span>'+icon(k)+v+'</span>').join('');
+const box=$('question'),side=$('side'),modal=$('modal');
+let a=Array(n).fill(null),flag=new Set(),i=0,stage='q',attempt=1;
+const count=()=>a.filter(x=>x!==null).length;
+const correct=j=>qs[j].key===a[j];
+const status=j=>stage==='result'?(correct(j)?'Richtig':'Falsch'):(a[j]===null?'Offen':'Beantwortet');
+const action=(id,label,style='secondary')=>'<button class="'+style+'" id="'+id+'">'+label+'</button>';
+function dialog(title,body,ok,fn){
+ modal.innerHTML='<h3 id="modalTitle">'+title+'</h3>'+body+'<div class="nav row">'+(fn?action('cancel','Zurück'):'')+action('ok',ok,'primary')+'</div>';
+ if(fn)$('cancel').onclick=()=>modal.close();
+ $('ok').onclick=()=>{modal.close();if(fn)fn()};modal.showModal()
+}
+$('help').insertAdjacentHTML('afterbegin',icon('help'));
+$('help').onclick=()=>dialog('So funktioniert die Übung','<p>Wählen Sie pro Frage eine Antwort. Mit „Weiter“ können Sie auch Fragen überspringen. Über die Nummern springen Sie direkt zu einer Frage. Markierungen helfen beim späteren Prüfen.</p><p>Jede richtige Antwort zählt gleich viel. Zum Bestehen der Übung sind mindestens '+data.threshold+' % ohne Aufrundung und die richtige Antwort auf die Sicherheitsfrage erforderlich. Erst nach vollständiger Abgabe sehen Sie die Lösungen.</p><p>Versuch '+attempt+' · Bewertungsversion '+data.version+'. Antworten bleiben nur bis zum Neustart oder Neuladen im Fenster. Die Übung stellt kein Zertifikat aus. Die Farbauswahl wird lokal gespeichert.</p>','Verstanden');
+function restart(){attempt++;a.fill(null);flag.clear();go(0)}
+$('reset').insertAdjacentHTML('afterbegin',icon('reset'));
+$('reset').onclick=()=>dialog('Neuen Versuch starten?','<p>Die Antworten und Markierungen dieses Versuchs werden gelöscht.</p>','Neu starten',restart);
+function go(j){stage='q';i=j;draw()}
+function overview(){stage='review';draw()}
+function sidebar(){
+ let done=count(),end=stage==='result';
+ side.innerHTML='<h3>'+(end?'Lösungen':'Fragenübersicht')+'</h3><div class="row"><span>'+(end?'Richtig':'Beantwortet')+'</span><b aria-live="polite">'+(end?qs.filter((q,j)=>correct(j)).length:done)+' von '+n+'</b></div><div class="track"><div style="width:'+100*(end?qs.filter((q,j)=>correct(j)).length:done)/n+'%"></div></div><div class="grid">'+qs.map((q,j)=>'<button data-j="'+j+'" aria-label="Frage '+(j+1)+', '+status(j)+(flag.has(j)?', markiert':'')+'" '+(stage==='q'&&j===i?'aria-current="step"':'')+' class="'+(stage==='q'&&j===i?'current':end?(correct(j)?'done':'bad'):a[j]!==null?'done':'')+(flag.has(j)&&!end?' mark':'')+'">'+(j+1)+'</button>').join('')+'</div>'+(end?'<p class="muted result">Wählen Sie eine Nummer, um die Erklärung zu lesen.</p>'+action('retry','Erneut üben'):'<div class="legend">'+[['','Aktuell'],['d','Beantwortet'],['o','Offen'],['m','Markiert']].map(([c,t])=>'<span class="state"><i class="dot '+c+'"></i>'+t+'</span>').join('')+'</div>'+action('overview',icon('list')+(stage==='review'?'Zur Frage zurück':'Antworten prüfen')));
+ side.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{let j=+b.dataset.j;if(!end)return go(j);let el=$('d'+j);el.open=true;el.querySelector('summary').focus();el.scrollIntoView({block:'center'})});
+ if(end)$('retry').onclick=restart;else $('overview').onclick=stage==='review'?()=>go(i):overview;
+}
+function draw(focus=true){
+ sidebar();
+ if(stage==='q'){
+ let q=qs[i];
+ box.innerHTML='<div class="row"><span class="tag">Frage '+(i+1)+' von '+n+'</span><button class="flag" id="flag" aria-pressed="'+flag.has(i)+'">'+icon('flag')+(flag.has(i)?'Markiert':'Markieren')+'</button></div><h2 tabindex="-1" id="heading">'+q.title+'</h2><p class="muted">Wählen Sie eine Antwort aus.'+(q.required?' <strong>Pflichtfrage zur Sicherheit</strong>':'')+'</p><div role="radiogroup" aria-labelledby="heading" class="choices">'+q.answers.map((v,j)=>'<label class="opt"><b aria-hidden="true">'+'ABCD'[j]+'</b>'+v+'<input name="answer" type="radio" value="'+j+'" '+(a[i]===j?'checked':'')+'></label>').join('')+'</div><div class="row nav">'+action('prev',icon('left')+'Zurück')+action('next',(i===n-1?'Übersicht':'Weiter')+icon('right'),'primary')+'</div>';
+ $('prev').disabled=i===0;$('prev').onclick=()=>go(i-1);$('next').onclick=()=>i===n-1?overview():go(i+1);
+ box.querySelectorAll('input').forEach(el=>el.onchange=()=>{a[i]=+el.value;sidebar()});
+ $('flag').onclick=()=>{if(flag.has(i))flag.delete(i);else flag.add(i);$('flag').setAttribute('aria-pressed',String(flag.has(i)));$('flag').innerHTML=icon('flag')+(flag.has(i)?'Markiert':'Markieren');sidebar()};
+ }else if(stage==='review'){
+ box.innerHTML='<h2 tabindex="-1">Antworten prüfen</h2><p class="muted">'+(count()===n?'Alle Fragen beantwortet.':(n-count())+' von '+n+' noch offen.')+' Markiert: '+flag.size+'</p><div class="list">'+qs.map((q,j)=>'<button data-edit="'+j+'">'+(j+1)+'. '+q.topic+'<span>'+(flag.has(j)?'⚑ ':'')+(a[j]===null?'Offen':'Antwort '+'ABCD'[a[j]])+' ›</span></button>').join('')+'</div><div class="row nav">'+action('back','Zurück')+action('submit',count()===n?'Abgeben':'Offene Frage','primary')+'</div>';
+ box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>go(+b.dataset.edit));$('back').onclick=()=>go(i);
+ $('submit').onclick=()=>count()!==n?go(a.indexOf(null)):dialog('Antworten abgeben?','<p>Nach der Abgabe können Sie die Antworten dieses Versuchs nicht mehr ändern.</p>','Jetzt auswerten',()=>{stage='result';draw()})
+ }else{
+ let hits=qs.filter((q,j)=>correct(j)).length,safe=qs.every((q,j)=>!q.required||correct(j)),r=data.table[hits+'-'+Number(safe)];
+ box.innerHTML='<span class="tag">Auswertung · Versuch '+attempt+'</span><h2 tabindex="-1" class="'+(r.passed?'good':'bad')+'">'+r.label+'</h2><div class="result"><p><b>'+hits+' von '+n+' richtig · '+r.percent+'</b></p><p>'+(safe?'Sicherheitsfrage richtig beantwortet.':'Pflichtfrage zur Datenweitergabe erneut üben. Andere Antworten können dieses Defizit nicht ausgleichen.')+'</p><p class="muted">Übungsergebnis · Keine Zertifizierung. Für einen Nachweis ist eine menschliche Prüfung erforderlich.</p></div>'+qs.map((q,j)=>'<details id="d'+j+'" '+(correct(j)?'':'open')+'><summary class="'+(correct(j)?'good':'bad')+'">'+(j+1)+'. '+q.topic+' · '+status(j)+'</summary><p>'+q.title+'</p><p>Ihre Antwort: '+q.answers[a[j]]+'</p>'+(!correct(j)?'<p><b>Richtig: '+q.answers[q.key]+'</b></p>':'')+'<p>'+q.hint+'</p></details>').join('')+'<div class="result">'+action('again','Erneut üben','primary')+'</div>';
+ $('again').onclick=restart
+ }
+ if(focus){box.querySelector('h2').focus({preventScroll:true});if(box.getBoundingClientRect().top<0||box.getBoundingClientRect().top>innerHeight/2)box.scrollIntoView()}
+}
+draw(false)
+</script></html>
