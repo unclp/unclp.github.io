@@ -384,3 +384,4 @@ img {max-inline-size:100%}
 #ueber { row-gap:0 }
 #ueber .column { display:flow-root }
 #ueber .bio-rule { margin:28px 0; border:0; border-top:1px solid var(--rule) }
+#ueber #bio-heading { font-size:var(--h3); color:var(--cyan) }
