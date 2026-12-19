@@ -380,3 +380,7 @@ img {max-inline-size:100%}
  .publication {flex-wrap:wrap}
  .publication>div {flex:1 1 10rem}
 }
+
+#ueber { row-gap:0 }
+#ueber .column { display:flow-root }
+#ueber .bio-rule { margin:28px 0; border:0; border-top:1px solid var(--rule) }
