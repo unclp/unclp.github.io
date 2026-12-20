@@ -414,3 +414,18 @@ img {max-inline-size:100%}
 .person .portrait-photo {position:relative}
 .person .portrait-mark {position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:4px;color:#fff;font:700 15px/1 system-ui,sans-serif;pointer-events:none}
 .person .portrait-mark svg {width:19px;height:19px}
+
+#wege p,.more p{font-size:1rem;line-height:1.5;margin:0}
+#wege span{margin-top:auto}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.more h2{font-size:var(--h3)}
+.back{width:min(calc(100% - 2 * var(--gutter)),var(--max));margin:1rem auto;display:flex;justify-content:space-between;flex-wrap:wrap}
+.back a{min-height:44px;display:inline-flex;align-items:center}
+.home-logo{margin-left:8px}
+.home-logo .brand{width:clamp(115px,11vw,175px);height:auto}
+html:not([data-page=home]) main>.content{padding-block:clamp(24px,3vw,48px);border-top:1px solid var(--rule)}
+.content h1{font-size:var(--h2);margin:0 0 .65em;line-height:1.14;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+.area h1{color:var(--cyan)}
+#material h1{font-size:var(--h3)}
+@media(max-width:680px){.more{grid-template-columns:1fr}.home-logo{margin-left:auto}.home-logo .brand{width:min(26vw,132px)}}
+@media(max-width:370px){.home-logo{order:-1;width:100%;justify-content:center}.home-logo .brand{width:124px}}

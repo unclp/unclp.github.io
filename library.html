@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de" data-page="material"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pXsjtPh/Ia7sPvgrn9BS9WJJPdnPdBUauA/XELIyX84='; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <script id="theme-init">// Synchronous, CSP-hashed bootstrap before CSS. Never infer class from the window.
+const siteTheme = (() => {
+  const root=document.documentElement;
+  const key='unclp.theme';
+  function isPhone(){
+    const ua=navigator.userAgent;
+    const touch=navigator.maxTouchPoints>0;
+    const appleTablet=/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+    if(appleTablet||/Tablet|PlayBook|Kindle|Silk\/|Nexus (7|9|10)\b|SM-T\w+/i.test(ua))return false;
+    if(/iPhone|iPod|Windows Phone/i.test(ua))return true;
+    if(/Android/i.test(ua))return /\bMobile\b/i.test(ua);
+    if(/Windows NT|Macintosh|CrOS/i.test(ua))return false;
+    if(navigator.userAgentData?.mobile||/\b(Mobile|Mobi|IEMobile)\b/i.test(ua))return true;
+    const shortSide=Math.min(screen.width,screen.height);
+    return touch && matchMedia('(pointer:coarse)').matches && shortSide>0 && shortSide<600;
+  }
+  const initial=isPhone()?'dark':'light';
+  const scheme=document.createElement('meta');
+  scheme.name='color-scheme';
+  function saved(){
+    try{
+      const value=localStorage.getItem(key);
+      return value==='light'||value==='dark'?value:null;
+    }catch{return null}
+  }
+  function apply(value){
+    root.dataset.theme=value;
+    scheme.content='only '+value;
+    document.getElementById('theme')?.setAttribute('aria-pressed',String(value==='dark'));
+    const box=document.getElementById('remember-theme');
+    if(box)box.checked=!!saved();
+  }
+  function choose(value){
+    let ok=false;
+    try{
+      if(value===null)localStorage.removeItem(key);
+      else localStorage.setItem(key,value);
+      ok=saved()===value;
+    }catch{}
+    apply(value||initial);
+    const warning=document.getElementById('storage-warning');
+    if(warning)warning.hidden=ok;
+  }
+  function restore(){apply(saved()||initial)}
+  restore();
+  document.head.append(scheme);
+  addEventListener('storage',e=>{if(e.key===key||e.key===null)restore()});
+  return {saved,choose,apply,restore};
+})();</script>
+  <title>Wissensbibliothek | unclπ ai</title>
+  <meta name="description" content="17 Fachpublikationen, Übungen und Beiträge aus der Lecture-Reihe.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://unclp.github.io/library.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="unclπ ai">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://unclp.github.io/library.html">
+  <meta property="og:title" content="Wissensbibliothek | unclπ ai">
+  <meta property="og:description" content="17 Fachpublikationen, Übungen und Beiträge aus der Lecture-Reihe.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wissensbibliothek | unclπ ai">
+  <meta name="twitter:description" content="17 Fachpublikationen, Übungen und Beiträge aus der Lecture-Reihe.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Wissensbibliothek | unclπ ai","url":"https://unclp.github.io/library.html","inLanguage":"de","isPartOf":{"@type":"WebSite","url":"https://unclp.github.io/","name":"unclπ ai"}}</script>
+  <link rel="alternate" hreflang="de" href="https://unclp.github.io/library.html">
+  <link rel="alternate" hreflang="en" href="https://unclp.github.io/en/library.html">
+  <link rel="alternate" hreflang="fr" href="https://unclp.github.io/fr/library.html">
+  <link rel="alternate" hreflang="nl" href="https://unclp.github.io/nl/library.html">
+  <link rel="alternate" hreflang="x-default" href="https://unclp.github.io/library.html">
+  <script src="prefs.js?v=areas1"></script>
+  <meta name="application-name" content="unclπ ai">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=areas1">
+
+  
+  <script defer="" src="app.js?v=areas1"></script>
+<script defer="" src="library.js"></script>
+<script src="proofs.js" defer=""></script><script defer="" src="route.js?v=route2"></script></head>
+<body id="start" data-logo="wechsel" data-delay="3000">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header>
+  <button id="menu" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="drawer">
+    <svg viewBox="0 0 42 24"><path d="M0 2H42M0 12H42M0 22H42"></path></svg>
+  </button>
+  <button id="theme" aria-label="Dunkelmodus" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"></path></svg>
+    <svg viewBox="0 0 24 24"><path d="M16 2a10 10 0 1 0 6 15A11 11 0 0 1 16 2"></path></svg>
+  </button>
+  <a href="index.html#start" class="home-logo" aria-label="unclP.ai · Start"><svg class="brand" role="img" aria-label="unclπ ai · unclP.ai" viewBox="0 0 394 84">
+      <defs>
+        <linearGradient id="silver" x1="0" x2="0.13" y1="0" y2="1">
+          <stop stop-color="var(--silver-top)"></stop>
+          <stop offset=".23" stop-color="var(--silver-mid)"></stop>
+          <stop offset=".43" stop-color="var(--silver-reflex)"></stop>
+          <stop offset=".58" stop-color="var(--silver-deep)"></stop>
+          <stop offset=".87" stop-color="var(--silver-base)"></stop>
+          <stop offset="1" stop-color="var(--silver-end)"></stop>
+        </linearGradient>
+        <linearGradient id="polish" x2="1" y2=".08">
+          <stop stop-color="#fff" stop-opacity=".52"></stop>
+          <stop offset=".16" stop-color="#061930" stop-opacity=".19"></stop>
+          <stop offset=".4" stop-color="#fff" stop-opacity="0"></stop>
+          <stop offset=".74" stop-color="#fff" stop-opacity=".24"></stop>
+          <stop offset="1" stop-color="#051b36" stop-opacity=".3"></stop>
+        </linearGradient>
+        <linearGradient id="cyan" x1=".45" y1="0" x2=".53" y2="1">
+          <stop stop-color="#8eeaff"></stop><stop offset=".08" stop-color="#04c5ff"></stop>
+          <stop offset=".24" stop-color="#008df0"></stop><stop offset=".48" stop-color="#0044bc"></stop>
+          <stop offset=".63" stop-color="#044bc8"></stop><stop offset=".86" stop-color="#009aff"></stop>
+          <stop offset="1" stop-color="#66e5ff"></stop>
+        </linearGradient>
+        <linearGradient id="pi-silver" x1=".32" y1="0" x2=".64" y2="1">
+          <stop stop-color="#fcfeff"></stop><stop offset=".17" stop-color="#b6c8da"></stop>
+          <stop offset=".29" stop-color="#758aa4"></stop><stop offset=".42" stop-color="#f9fdff"></stop>
+          <stop offset=".65" stop-color="#9aaec4"></stop><stop offset=".8" stop-color="#f4fbff"></stop>
+          <stop offset="1" stop-color="#93a6bd"></stop>
+        </linearGradient>
+        <linearGradient id="pi-light" x1="0" y1=".35" x2="1" y2=".65">
+          <stop stop-color="#e6faff" stop-opacity=".58"></stop>
+          <stop offset=".21" stop-color="#1ad7ff" stop-opacity=".12"></stop>
+          <stop offset=".48" stop-color="#0036bd" stop-opacity=".42"></stop>
+          <stop offset=".76" stop-color="#20cbff" stop-opacity=".1"></stop>
+          <stop offset="1" stop-color="#edfdff" stop-opacity=".65"></stop>
+        </linearGradient>
+        <g id="letters" fill-rule="evenodd">
+          <path d="M5 24H19V49C19 68 47 68 47 49V24H61V49C61 85 5 85 5 49Z"></path>
+          <path d="M66 76V49C66 14 121 14 121 49V76H107V49C107 31 80 31 80 49V76Z"></path>
+          <path d="M179 37L167 44A14.5 14.5 0 1 0 167 56L179 63C166 88 126 78 126 50S166 12 179 37Z"></path>
+          <path d="M184 4H198V76H184Z"></path>
+          <g id="suffix"><circle cx="292" cy="70.5" r="5.5"></circle>
+          <g transform="translate(6 0)"><path d="M360 76H346V70C330 85 301 75 301 50C301 13 360 13 360 50ZM316 50A15 14.5 0 1 0 346 50A15 14.5 0 1 0 316 50Z"></path>
+          <path d="M367 25H381V76H367Z"></path>
+          <circle cx="374" cy="14" r="8.5"></circle></g></g>
+        </g>
+        <path id="pi" d="M208 39C211 29 220 23 232 23H286L282 35H266L259 56C256 66 263 68 273 60L278 64C274 72 267 77 257 77C246 77 241 70 245 57L252 35H238L229 63C225 75 218 79 207 75L206 72C212 71 215 68 217 61L225 35C219 35 214 36 210 40Z"></path>
+        <path id="latin-p" fill-rule="evenodd" d="M209 76V5H240C274 5 274 51 240 51H223V76ZM223 18V39H239C255 39 255 18 239 18Z"></path>
+      </defs>
+      <use href="#letters" fill="url(#silver)" stroke="var(--rim)" stroke-width=".8"></use>
+      <use href="#letters" fill="url(#polish)"></use>
+      <g id="mark" stroke-linejoin="round"><use href="#latin-p" fill="url(#cyan)"></use></g>
+    </svg></a><nav aria-label="Hauptnavigation"><a href="index.html#start">Start</a><a href="index.html#wege">Leistungen</a><a href="insights.html">Insights</a><a href="profile.html">Über uns</a><a href="index.html#kontakt">Kontakt</a></nav>
+<details id="languages"><summary aria-label="Sprache und Einstellungen · Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></svg>DE</summary>
+ <div class="panel"><a href="./library.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="en/library.html" hreflang="en" lang="en">English</a><a href="fr/library.html" hreflang="fr" lang="fr">Français</a><a href="nl/library.html" hreflang="nl" lang="nl">Nederlands</a><fieldset><legend>Auf diesem Gerät merken</legend>
+ <label><input id="remember-language" type="checkbox" autocomplete="off">Sprache</label>
+ <label><input id="remember-theme" type="checkbox" autocomplete="off">Farbmodus</label>
+ <small>Abwählen löscht die Einstellung.</small><div id="storage-warning" role="alert" hidden="">Speichern im Browser nicht möglich.</div>
+ <a href="index.html#datenschutz">Datenschutzerklärung</a></fieldset></div></details></header>
+<dialog id="drawer" aria-label="Menü">
+  <button aria-label="Menü schließen">×</button>
+  <nav aria-label="Seitenmenü"><a href="index.html#start">Startseite</a><a href="index.html#wege">Leistungen</a><a href="insights.html">Insights</a><a href="profile.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a href="#material">Wissensbibliothek</a></nav>
+  <hr>
+  <nav aria-label="Geschäftsbereiche"><a href="systems.html">AI Systems &amp; Solutions</a><a href="consulting.html">Consulting</a><a href="lecture.html">Lecture</a><a href="creative.html">Creative AI</a></nav>
+</dialog>
+<main id="main" tabindex="-1"><nav class="direct back" aria-label="Wissensbibliothek"><a href="index.html#wege">← Alle Geschäftsbereiche</a><a href="index.html#kontakt">Kontakt →</a></nav><section id="material" class="content" data-nav="leistungen"><div class="library-heading"><h1>Wissensbibliothek</h1><img src="assets/wissensbibliothek.webp" alt="" width="1080" height="720" loading="lazy" decoding="async"><div class="direct"><a href="lecture.html">Lecture →</a></div></div><div class="column"><div id="catalog" role="search" aria-label="Publikation nach Originaltitel suchen">
+<label>Publikation nach Originaltitel suchen<input type="search" id="query" maxlength="120" autocomplete="off" spellcheck="false"></label>
+<select aria-label="Originalsprache"><option value="">Alle Originalsprachen</option><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select>
+<button type="button">Suche löschen</button><output for="query" aria-live="polite" data-matches="Treffer" data-empty="Kein passender Titel. Ändern Sie den Suchbegriff oder die Sprache."></output><ul></ul></div><details id="reihe"><summary><strong>Lecture – Deutsche Fachreihe</strong><small>17 Fachpublikationen zu künstlicher Intelligenz, Governance, Ethik und Verantwortung.</small></summary><div class="answer"><p>Die Reihe behandelt den Einsatz von KI von der ersten Risikobewertung bis zur laufenden Kontrolle.</p><ol class="issues"><li id="ausgabe-01"><span>01</span><div class="publication"><img loading="lazy" src="assets/de-01.webp" alt=""><div><strong lang="de">Wenn Fähigkeit Kontrolle überholt</strong><small>Titelblatt · <cite lang="en">When Capability Outruns Control</cite></small><small>Original · Deutsch · PDF · 16 Seiten · 0,7 MB</small><div class="direct"><a data-pdf="de-01" href="publikationen/de-01.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Wenn Fähigkeit Kontrolle überholt (neuer Tab)">Online lesen</a><a data-pdf="de-01" href="publikationen/de-01.pdf" download="unclpi-lecture-de-01.pdf" aria-label="PDF herunterladen – Wenn Fähigkeit Kontrolle überholt">PDF herunterladen</a></div></div></div></li><li id="ausgabe-02"><span>02</span><div class="publication"><img loading="lazy" src="assets/de-02.webp" alt=""><div><strong lang="de">Wenn Warnungen auf Evidenz treffen</strong><small>Original · Deutsch · PDF · 16 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-02" href="publikationen/de-02.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Wenn Warnungen auf Evidenz treffen (neuer Tab)">Online lesen</a><a data-pdf="de-02" href="publikationen/de-02.pdf" download="unclpi-lecture-de-02.pdf" aria-label="PDF herunterladen – Wenn Warnungen auf Evidenz treffen">PDF herunterladen</a></div></div></div></li><li id="ausgabe-03"><span>03</span><div class="publication"><img loading="lazy" src="assets/de-03.webp" alt=""><div><strong lang="de">Der Source Record</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-03" href="publikationen/de-03.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Der Source Record (neuer Tab)">Online lesen</a><a data-pdf="de-03" href="publikationen/de-03.pdf" download="unclpi-lecture-de-03.pdf" aria-label="PDF herunterladen – Der Source Record">PDF herunterladen</a></div></div></div></li><li id="ausgabe-04"><span>04</span><div class="publication"><img loading="lazy" src="assets/de-04.webp" alt=""><div><strong lang="de">Identität vor Intelligenz</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-04" href="publikationen/de-04.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Identität vor Intelligenz (neuer Tab)">Online lesen</a><a data-pdf="de-04" href="publikationen/de-04.pdf" download="unclpi-lecture-de-04.pdf" aria-label="PDF herunterladen – Identität vor Intelligenz">PDF herunterladen</a></div></div></div></li><li id="ausgabe-05"><span>05</span><div class="publication"><img loading="lazy" src="assets/de-05.webp" alt=""><div><strong lang="de">Wenn die Prüfung zur Schwachstelle wird</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-05" href="publikationen/de-05.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Wenn die Prüfung zur Schwachstelle wird (neuer Tab)">Online lesen</a><a data-pdf="de-05" href="publikationen/de-05.pdf" download="unclpi-lecture-de-05.pdf" aria-label="PDF herunterladen – Wenn die Prüfung zur Schwachstelle wird">PDF herunterladen</a></div></div></div></li><li id="ausgabe-06"><span>06</span><div class="publication"><img loading="lazy" src="assets/de-06.webp" alt=""><div><strong lang="de">Wer hat die Abschaltbefugnis?</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-06" href="publikationen/de-06.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Wer hat die Abschaltbefugnis? (neuer Tab)">Online lesen</a><a data-pdf="de-06" href="publikationen/de-06.pdf" download="unclpi-lecture-de-06.pdf" aria-label="PDF herunterladen – Wer hat die Abschaltbefugnis?">PDF herunterladen</a></div></div></div></li><li id="ausgabe-07"><span>07</span><div class="publication"><img loading="lazy" src="assets/de-07.webp" alt=""><div><strong lang="de">Ein Vorfall, mehrere Darstellungen</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-07" href="publikationen/de-07.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Ein Vorfall, mehrere Darstellungen (neuer Tab)">Online lesen</a><a data-pdf="de-07" href="publikationen/de-07.pdf" download="unclpi-lecture-de-07.pdf" aria-label="PDF herunterladen – Ein Vorfall, mehrere Darstellungen">PDF herunterladen</a></div></div></div></li><li id="ausgabe-08"><span>08</span><div class="publication"><img loading="lazy" src="assets/de-08.webp" alt=""><div><strong lang="de">Globale Standards, nationale Zuständigkeit</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-08" href="publikationen/de-08.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Globale Standards, nationale Zuständigkeit (neuer Tab)">Online lesen</a><a data-pdf="de-08" href="publikationen/de-08.pdf" download="unclpi-lecture-de-08.pdf" aria-label="PDF herunterladen – Globale Standards, nationale Zuständigkeit">PDF herunterladen</a></div></div></div></li><li id="ausgabe-09"><span>09</span><div class="publication"><img loading="lazy" src="assets/de-09.webp" alt=""><div><strong lang="de">Der EU AI Act nach dem Omnibus</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-09" href="publikationen/de-09.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Der EU AI Act nach dem Omnibus (neuer Tab)">Online lesen</a><a data-pdf="de-09" href="publikationen/de-09.pdf" download="unclpi-lecture-de-09.pdf" aria-label="PDF herunterladen – Der EU AI Act nach dem Omnibus">PDF herunterladen</a></div></div></div></li><li id="ausgabe-10"><span>10</span><div class="publication"><img loading="lazy" src="assets/de-10.webp" alt=""><div><strong lang="de">Source Record: Vom Satz zum Nachweis</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-10" href="publikationen/de-10.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Source Record: Vom Satz zum Nachweis (neuer Tab)">Online lesen</a><a data-pdf="de-10" href="publikationen/de-10.pdf" download="unclpi-lecture-de-10.pdf" aria-label="PDF herunterladen – Source Record: Vom Satz zum Nachweis">PDF herunterladen</a></div></div></div></li><li id="ausgabe-11"><span>11</span><div class="publication"><img loading="lazy" src="assets/de-11.webp" alt=""><div><strong lang="de">Freigabe, Eingriff, Wiederanlauf</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-11" href="publikationen/de-11.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Freigabe, Eingriff, Wiederanlauf (neuer Tab)">Online lesen</a><a data-pdf="de-11" href="publikationen/de-11.pdf" download="unclpi-lecture-de-11.pdf" aria-label="PDF herunterladen – Freigabe, Eingriff, Wiederanlauf">PDF herunterladen</a></div></div></div></li><li id="ausgabe-12"><span>12</span><div class="publication"><img loading="lazy" src="assets/de-12.webp" alt=""><div><strong lang="de">Lieferanten, Schnittstellen, Verantwortung</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-12" href="publikationen/de-12.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Lieferanten, Schnittstellen, Verantwortung (neuer Tab)">Online lesen</a><a data-pdf="de-12" href="publikationen/de-12.pdf" download="unclpi-lecture-de-12.pdf" aria-label="PDF herunterladen – Lieferanten, Schnittstellen, Verantwortung">PDF herunterladen</a></div></div></div></li><li id="ausgabe-13"><span>13</span><div class="publication"><img loading="lazy" src="assets/de-13.webp" alt=""><div><strong lang="de">Kontrollen messen, Wirkung belegen</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-13" href="publikationen/de-13.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Kontrollen messen, Wirkung belegen (neuer Tab)">Online lesen</a><a data-pdf="de-13" href="publikationen/de-13.pdf" download="unclpi-lecture-de-13.pdf" aria-label="PDF herunterladen – Kontrollen messen, Wirkung belegen">PDF herunterladen</a></div></div></div></li><li id="ausgabe-14"><span>14</span><div class="publication"><img loading="lazy" src="assets/de-14.webp" alt=""><div><strong lang="de">Versionswechsel, Drift, erneute Freigabe</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-14" href="publikationen/de-14.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Versionswechsel, Drift, erneute Freigabe (neuer Tab)">Online lesen</a><a data-pdf="de-14" href="publikationen/de-14.pdf" download="unclpi-lecture-de-14.pdf" aria-label="PDF herunterladen – Versionswechsel, Drift, erneute Freigabe">PDF herunterladen</a></div></div></div></li><li id="ausgabe-15"><span>15</span><div class="publication"><img loading="lazy" src="assets/de-15.webp" alt=""><div><strong lang="de">Betroffene, Beschwerden, Abhilfe</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-15" href="publikationen/de-15.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Betroffene, Beschwerden, Abhilfe (neuer Tab)">Online lesen</a><a data-pdf="de-15" href="publikationen/de-15.pdf" download="unclpi-lecture-de-15.pdf" aria-label="PDF herunterladen – Betroffene, Beschwerden, Abhilfe">PDF herunterladen</a></div></div></div></li><li id="ausgabe-16"><span>16</span><div class="publication"><img loading="lazy" src="assets/de-16.webp" alt=""><div><strong lang="de">Prüfbar für Dritte</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-16" href="publikationen/de-16.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Prüfbar für Dritte (neuer Tab)">Online lesen</a><a data-pdf="de-16" href="publikationen/de-16.pdf" download="unclpi-lecture-de-16.pdf" aria-label="PDF herunterladen – Prüfbar für Dritte">PDF herunterladen</a></div></div></div></li><li id="ausgabe-17"><span>17</span><div class="publication"><img loading="lazy" src="assets/de-17.webp" alt=""><div><strong lang="de">Das integrierte Governance-System</strong><small>Original · Deutsch · PDF · 17 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="de-17" href="publikationen/de-17.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Das integrierte Governance-System (neuer Tab)">Online lesen</a><a data-pdf="de-17" href="publikationen/de-17.pdf" download="unclpi-lecture-de-17.pdf" aria-label="PDF herunterladen – Das integrierte Governance-System">PDF herunterladen</a></div></div></div></li></ol></div></details>
+<details id="gesamtband"><summary><strong>Seventeen Lectures – One Complete Volume</strong><small>Die englischsprachige Gesamtausgabe der Lecture-Fachreihe.</small></summary><div class="answer"><p>Der Band umfasst 290 Seiten und enthält alle 17 Ausgaben mit einem gemeinsamen Inhaltsverzeichnis und Quellenangaben. Stand September 2026.</p><div class="publication"><img loading="lazy" src="assets/gesamtband.webp" alt=""><div><strong lang="en">Complete English Volume · Issues 01–17</strong><small>Original · English · PDF · 290 Seiten · 22,4 MB</small><div class="direct"><a data-pdf="gesamtband" href="publikationen/gesamtband.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Complete English Volume · Issues 01–17 (neuer Tab)">Online lesen</a><a data-pdf="gesamtband" href="publikationen/gesamtband.pdf" download="unclpi-lecture-gesamtband.pdf" aria-label="PDF herunterladen – Complete English Volume · Issues 01–17">PDF herunterladen</a></div></div></div></div></details>
+<details id="arbeitshilfen"><summary><strong>Arbeitshilfen und Fachmaterialien</strong><small>Sonderausgabe zur deutschen Lecture-Reihe.</small></summary><div class="answer"><div class="publication"><img loading="lazy" src="assets/gesamtschau.webp" alt=""><div><strong lang="de">Sonderausgabe · Die Architektur verantworteter KI</strong><small>Original · Deutsch · PDF · 28 Seiten · 1,3 MB</small><div class="direct"><a data-pdf="gesamtschau" href="publikationen/gesamtschau.pdf" target="_blank" rel="noopener" aria-label="Online lesen – Sonderausgabe · Die Architektur verantworteter KI (neuer Tab)">Online lesen</a><a data-pdf="gesamtschau" href="publikationen/gesamtschau.pdf" download="unclpi-lecture-gesamtschau.pdf" aria-label="PDF herunterladen – Sonderausgabe · Die Architektur verantworteter KI">PDF herunterladen</a></div></div></div></div></details>
+</div></section></main>
+<footer><span><strong>unclP.ai</strong> · unclπ ai</span> <a href="index.html#info">KI-Transparenz</a> <a href="index.html#impressum">Impressum</a> <a href="index.html#datenschutz">Datenschutzerklärung</a> <a href="#start">Nach oben ↑</a> <a href="https://www.linkedin.com/in/unclp/" target="_blank" rel="noopener noreferrer">LinkedIn-Profil ansehen<span aria-hidden="true"> ↗</span><span class="reading-title"> (Öffnet in einem neuen Tab)</span></a></footer>
+
+
+</body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de" data-page="lecture"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pXsjtPh/Ia7sPvgrn9BS9WJJPdnPdBUauA/XELIyX84='; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <script id="theme-init">// Synchronous, CSP-hashed bootstrap before CSS. Never infer class from the window.
+const siteTheme = (() => {
+  const root=document.documentElement;
+  const key='unclp.theme';
+  function isPhone(){
+    const ua=navigator.userAgent;
+    const touch=navigator.maxTouchPoints>0;
+    const appleTablet=/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+    if(appleTablet||/Tablet|PlayBook|Kindle|Silk\/|Nexus (7|9|10)\b|SM-T\w+/i.test(ua))return false;
+    if(/iPhone|iPod|Windows Phone/i.test(ua))return true;
+    if(/Android/i.test(ua))return /\bMobile\b/i.test(ua);
+    if(/Windows NT|Macintosh|CrOS/i.test(ua))return false;
+    if(navigator.userAgentData?.mobile||/\b(Mobile|Mobi|IEMobile)\b/i.test(ua))return true;
+    const shortSide=Math.min(screen.width,screen.height);
+    return touch && matchMedia('(pointer:coarse)').matches && shortSide>0 && shortSide<600;
+  }
+  const initial=isPhone()?'dark':'light';
+  const scheme=document.createElement('meta');
+  scheme.name='color-scheme';
+  function saved(){
+    try{
+      const value=localStorage.getItem(key);
+      return value==='light'||value==='dark'?value:null;
+    }catch{return null}
+  }
+  function apply(value){
+    root.dataset.theme=value;
+    scheme.content='only '+value;
+    document.getElementById('theme')?.setAttribute('aria-pressed',String(value==='dark'));
+    const box=document.getElementById('remember-theme');
+    if(box)box.checked=!!saved();
+  }
+  function choose(value){
+    let ok=false;
+    try{
+      if(value===null)localStorage.removeItem(key);
+      else localStorage.setItem(key,value);
+      ok=saved()===value;
+    }catch{}
+    apply(value||initial);
+    const warning=document.getElementById('storage-warning');
+    if(warning)warning.hidden=ok;
+  }
+  function restore(){apply(saved()||initial)}
+  restore();
+  document.head.append(scheme);
+  addEventListener('storage',e=>{if(e.key===key||e.key===null)restore()});
+  return {saved,choose,apply,restore};
+})();</script>
+  <title>Lecture | unclπ ai</title>
+  <meta name="description" content="KI verstehen, Ergebnisse beurteilen und eigenes Wissen testen.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://unclp.github.io/lecture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="unclπ ai">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://unclp.github.io/lecture.html">
+  <meta property="og:title" content="Lecture | unclπ ai">
+  <meta property="og:description" content="KI verstehen, Ergebnisse beurteilen und eigenes Wissen testen.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lecture | unclπ ai">
+  <meta name="twitter:description" content="KI verstehen, Ergebnisse beurteilen und eigenes Wissen testen.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lecture | unclπ ai","url":"https://unclp.github.io/lecture.html","inLanguage":"de","isPartOf":{"@type":"WebSite","url":"https://unclp.github.io/","name":"unclπ ai"}}</script>
+  <link rel="alternate" hreflang="de" href="https://unclp.github.io/lecture.html">
+  <link rel="alternate" hreflang="en" href="https://unclp.github.io/en/lecture.html">
+  <link rel="alternate" hreflang="fr" href="https://unclp.github.io/fr/lecture.html">
+  <link rel="alternate" hreflang="nl" href="https://unclp.github.io/nl/lecture.html">
+  <link rel="alternate" hreflang="x-default" href="https://unclp.github.io/lecture.html">
+  <script src="prefs.js?v=areas1"></script>
+  <meta name="application-name" content="unclπ ai">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=areas1">
+
+  
+  <script defer="" src="app.js?v=areas1"></script>
+<script defer="" src="library.js"></script>
+<script src="proofs.js" defer=""></script><script defer="" src="route.js?v=route2"></script></head>
+<body id="start" data-logo="wechsel" data-delay="3000">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header>
+  <button id="menu" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="drawer">
+    <svg viewBox="0 0 42 24"><path d="M0 2H42M0 12H42M0 22H42"></path></svg>
+  </button>
+  <button id="theme" aria-label="Dunkelmodus" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"></path></svg>
+    <svg viewBox="0 0 24 24"><path d="M16 2a10 10 0 1 0 6 15A11 11 0 0 1 16 2"></path></svg>
+  </button>
+  <a href="index.html#start" class="home-logo" aria-label="unclP.ai · Start"><svg class="brand" role="img" aria-label="unclπ ai · unclP.ai" viewBox="0 0 394 84">
+      <defs>
+        <linearGradient id="silver" x1="0" x2="0.13" y1="0" y2="1">
+          <stop stop-color="var(--silver-top)"></stop>
+          <stop offset=".23" stop-color="var(--silver-mid)"></stop>
+          <stop offset=".43" stop-color="var(--silver-reflex)"></stop>
+          <stop offset=".58" stop-color="var(--silver-deep)"></stop>
+          <stop offset=".87" stop-color="var(--silver-base)"></stop>
+          <stop offset="1" stop-color="var(--silver-end)"></stop>
+        </linearGradient>
+        <linearGradient id="polish" x2="1" y2=".08">
+          <stop stop-color="#fff" stop-opacity=".52"></stop>
+          <stop offset=".16" stop-color="#061930" stop-opacity=".19"></stop>
+          <stop offset=".4" stop-color="#fff" stop-opacity="0"></stop>
+          <stop offset=".74" stop-color="#fff" stop-opacity=".24"></stop>
+          <stop offset="1" stop-color="#051b36" stop-opacity=".3"></stop>
+        </linearGradient>
+        <linearGradient id="cyan" x1=".45" y1="0" x2=".53" y2="1">
+          <stop stop-color="#8eeaff"></stop><stop offset=".08" stop-color="#04c5ff"></stop>
+          <stop offset=".24" stop-color="#008df0"></stop><stop offset=".48" stop-color="#0044bc"></stop>
+          <stop offset=".63" stop-color="#044bc8"></stop><stop offset=".86" stop-color="#009aff"></stop>
+          <stop offset="1" stop-color="#66e5ff"></stop>
+        </linearGradient>
+        <linearGradient id="pi-silver" x1=".32" y1="0" x2=".64" y2="1">
+          <stop stop-color="#fcfeff"></stop><stop offset=".17" stop-color="#b6c8da"></stop>
+          <stop offset=".29" stop-color="#758aa4"></stop><stop offset=".42" stop-color="#f9fdff"></stop>
+          <stop offset=".65" stop-color="#9aaec4"></stop><stop offset=".8" stop-color="#f4fbff"></stop>
+          <stop offset="1" stop-color="#93a6bd"></stop>
+        </linearGradient>
+        <linearGradient id="pi-light" x1="0" y1=".35" x2="1" y2=".65">
+          <stop stop-color="#e6faff" stop-opacity=".58"></stop>
+          <stop offset=".21" stop-color="#1ad7ff" stop-opacity=".12"></stop>
+          <stop offset=".48" stop-color="#0036bd" stop-opacity=".42"></stop>
+          <stop offset=".76" stop-color="#20cbff" stop-opacity=".1"></stop>
+          <stop offset="1" stop-color="#edfdff" stop-opacity=".65"></stop>
+        </linearGradient>
+        <g id="letters" fill-rule="evenodd">
+          <path d="M5 24H19V49C19 68 47 68 47 49V24H61V49C61 85 5 85 5 49Z"></path>
+          <path d="M66 76V49C66 14 121 14 121 49V76H107V49C107 31 80 31 80 49V76Z"></path>
+          <path d="M179 37L167 44A14.5 14.5 0 1 0 167 56L179 63C166 88 126 78 126 50S166 12 179 37Z"></path>
+          <path d="M184 4H198V76H184Z"></path>
+          <g id="suffix"><circle cx="292" cy="70.5" r="5.5"></circle>
+          <g transform="translate(6 0)"><path d="M360 76H346V70C330 85 301 75 301 50C301 13 360 13 360 50ZM316 50A15 14.5 0 1 0 346 50A15 14.5 0 1 0 316 50Z"></path>
+          <path d="M367 25H381V76H367Z"></path>
+          <circle cx="374" cy="14" r="8.5"></circle></g></g>
+        </g>
+        <path id="pi" d="M208 39C211 29 220 23 232 23H286L282 35H266L259 56C256 66 263 68 273 60L278 64C274 72 267 77 257 77C246 77 241 70 245 57L252 35H238L229 63C225 75 218 79 207 75L206 72C212 71 215 68 217 61L225 35C219 35 214 36 210 40Z"></path>
+        <path id="latin-p" fill-rule="evenodd" d="M209 76V5H240C274 5 274 51 240 51H223V76ZM223 18V39H239C255 39 255 18 239 18Z"></path>
+      </defs>
+      <use href="#letters" fill="url(#silver)" stroke="var(--rim)" stroke-width=".8"></use>
+      <use href="#letters" fill="url(#polish)"></use>
+      <g id="mark" stroke-linejoin="round"><use href="#latin-p" fill="url(#cyan)"></use></g>
+    </svg></a><nav aria-label="Hauptnavigation"><a href="index.html#start">Start</a><a href="index.html#wege">Leistungen</a><a href="insights.html">Insights</a><a href="profile.html">Über uns</a><a href="index.html#kontakt">Kontakt</a></nav>
+<details id="languages"><summary aria-label="Sprache und Einstellungen · Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></svg>DE</summary>
+ <div class="panel"><a href="./lecture.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="en/lecture.html" hreflang="en" lang="en">English</a><a href="fr/lecture.html" hreflang="fr" lang="fr">Français</a><a href="nl/lecture.html" hreflang="nl" lang="nl">Nederlands</a><fieldset><legend>Auf diesem Gerät merken</legend>
+ <label><input id="remember-language" type="checkbox" autocomplete="off">Sprache</label>
+ <label><input id="remember-theme" type="checkbox" autocomplete="off">Farbmodus</label>
+ <small>Abwählen löscht die Einstellung.</small><div id="storage-warning" role="alert" hidden="">Speichern im Browser nicht möglich.</div>
+ <a href="index.html#datenschutz">Datenschutzerklärung</a></fieldset></div></details></header>
+<dialog id="drawer" aria-label="Menü">
+  <button aria-label="Menü schließen">×</button>
+  <nav aria-label="Seitenmenü"><a href="index.html#start">Startseite</a><a href="index.html#wege">Leistungen</a><a href="insights.html">Insights</a><a href="profile.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a href="library.html">Wissensbibliothek</a></nav>
+  <hr>
+  <nav aria-label="Geschäftsbereiche"><a href="systems.html">AI Systems &amp; Solutions</a><a href="consulting.html">Consulting</a><a href="#lecture">Lecture</a><a href="creative.html">Creative AI</a></nav>
+</dialog>
+<main id="main" tabindex="-1"><nav class="direct back" aria-label="Lecture"><a href="index.html#wege">← Alle Geschäftsbereiche</a><a href="index.html#kontakt">Kontakt →</a></nav><article class="area content" id="lecture" data-nav="wege"><div><h1>Lecture</h1><p><strong>Weiterbildung für den beruflichen Einsatz von KI</strong></p><p>Fach- und Führungskräfte lernen, KI-Ergebnisse im eigenen Arbeitsgebiet zu beurteilen und die wirtschaftlichen und gesellschaftlichen Folgen ihrer Entscheidungen abzuschätzen.</p><div class="direct"><a href="library.html#ausgabe-05">05 · Testgüte prüfen</a><a href="library.html#ausgabe-13">13 · Wirkung messen</a><a href="library.html">Zur Wissensbibliothek</a><a href="wissenskontrolle.html" hreflang="de">KI-Grundlagen · 12 Übungsfragen</a><a href="ki-expedition.html" hreflang="de">KI-Expedition · 4 Level mit 48 Fragen</a></div></div><div><div class="answer"><p>Für Unternehmen entwickeln wir ein modulares Bildungsangebot.</p><ul><li>Fachvorträge zur Einordnung technischer, regulatorischer und ethischer Fragen</li><li>Workshops zur Anwendung im eigenen Fachgebiet</li><li>Unternehmensschulungen, die an die Beratung im Bereich Consulting anknüpfen</li></ul></div>
+<div class="direct"><a href="insights.html">Insights →</a></div></div></article></main>
+<footer><span><strong>unclP.ai</strong> · unclπ ai</span> <a href="index.html#info">KI-Transparenz</a> <a href="index.html#impressum">Impressum</a> <a href="index.html#datenschutz">Datenschutzerklärung</a> <a href="#start">Nach oben ↑</a> <a href="https://www.linkedin.com/in/unclp/" target="_blank" rel="noopener noreferrer">LinkedIn-Profil ansehen<span aria-hidden="true"> ↗</span><span class="reading-title"> (Öffnet in einem neuen Tab)</span></a></footer>
+
+
+</body></html>
