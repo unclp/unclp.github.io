@@ -271,26 +271,51 @@ footer { padding-block:2em; font-size:.95rem }
 #consulting .route li::marker {color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}
 
 #consulting .route-map{position:relative;container-type:inline-size}
-#consulting .route button{font:inherit;line-height:1.35;color:inherit;cursor:pointer;background:transparent;border:0;text-align:left;padding:0}
-#consulting .route-points button{
- position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);
- width:clamp(28px,10cqw,44px);aspect-ratio:1;border-radius:50%;
- font-weight:700;font-size:clamp(15px,4.7cqw,19px);
- color:#fff;background:#071b30;border:2px solid #a6eeff;
- box-shadow:0 0 0 1px #071b30,0 2px 7px #031225aa
+#consulting .interactive {display:flex;flex-direction:column}
+#consulting .interactive figcaption {display:contents}
+#consulting .interactive strong {order:-1;margin-bottom:.75rem}
+#consulting .interactive ol[hidden] {display:none}
+#consulting .interactive .route-map {background:#071b30;border-radius:.85rem;isolation:isolate}
+#consulting .interactive img {position:absolute;inset:0;z-index:-1;mask-image:linear-gradient(black 74%,transparent);pointer-events:none}
+#consulting .route-points:not(:empty) {position:relative;display:flex;flex-direction:column-reverse;justify-content:space-around;min-height:56.25cqw;padding-block:.5rem;gap:.32rem}
+#consulting .trail {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#9decff;stroke-width:2;filter:drop-shadow(0 0 4px #00bcff)}
+#consulting .trail .covered {stroke:#ffcf74;stroke-width:3}
+#consulting .route-points button {position:relative;display:flex;align-items:center;gap:.45rem;min-height:44px;max-width:calc(98% - var(--offset));margin-left:var(--offset);padding:3px .75rem 3px 3px;border-radius:1.55rem;background:#061b30f5;color:white;font-size:clamp(.875rem,3.35cqw,1rem);font-weight:600;line-height:1.2;overflow-wrap:anywhere;align-self:start;text-align:left;box-shadow:0 2px 6px #03122555}
+#consulting .route-points button:nth-of-type(1){--offset:24%}
+#consulting .route-points button:nth-of-type(2){--offset:48%}
+#consulting .route-points button:nth-of-type(3){--offset:36%}
+#consulting .route-points button:nth-of-type(4){--offset:54%}
+#consulting .route-points button:nth-of-type(5){--offset:18%}
+#consulting .route-points button:nth-of-type(6){--offset:4%}
+#consulting .route-points button:nth-of-type(n+5){flex-direction:row-reverse;align-self:end;margin:0 var(--offset) 0 0;padding-inline:.75rem 3px}
+#consulting .route-points button span {display:grid;place-items:center;width:38px;height:38px;flex:none;border:1.5px solid #93e8ff;border-radius:50%;color:#b4efff}
+#consulting .route-points button svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#consulting .route-points button[aria-pressed=true]{background:#f4c66e;color:#071b30}
+#consulting .route-points button[aria-pressed=true] span{background:#071b30;color:#ffd583;border-color:transparent}
+#consulting .route-points button:focus-visible {outline:3px solid white;box-shadow:0 0 0 6px #071b30}
+#consulting .route-points button:hover{text-decoration:underline;text-underline-offset:.18em}
+@container (max-width:25rem){
+ #consulting .route-points button:nth-of-type(1){--offset:10%}
+ #consulting .route-points button:nth-of-type(2){--offset:36%}
+ #consulting .route-points button:nth-of-type(3){--offset:23%}
+ #consulting .route-points button:nth-of-type(4){--offset:44%}
+ #consulting .route-points button:nth-of-type(5){--offset:11%}
 }
-#consulting .route-points button:nth-child(1){left:42.2%;top:83.3%}
-#consulting .route-points button:nth-child(2){left:68.75%;top:67.5%}
-#consulting .route-points button:nth-child(3){left:56.1%;top:50%}
-#consulting .route-points button:nth-child(4){left:71.9%;top:42.8%}
-#consulting .route-points button:nth-child(5){left:86.25%;top:38.6%}
-#consulting .route-points button:nth-child(6){left:93.6%;top:21.1%}
-#consulting .route-points button[aria-pressed=true]{background:#edbf67;color:#071b30;border-color:#fff}
-#consulting .route li button{width:100%;vertical-align:top;line-height:1.45;padding:.3rem 0;min-height:44px;overflow-wrap:anywhere}
-#consulting .route li button[aria-pressed=true]{color:var(--cyan);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
-#consulting .route button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-#consulting .route-points button:focus-visible{outline:3px solid white;box-shadow:0 0 0 8px #071b30}
-#consulting .route button:hover{ text-decoration:underline;text-underline-offset:.2em }
+@container (min-width:32rem){
+ #consulting .route-points button:nth-of-type(1){--offset:36%}
+ #consulting .route-points button:nth-of-type(2){--offset:63%}
+ #consulting .route-points button:nth-of-type(3){--offset:50%}
+ #consulting .route-points button:nth-of-type(4){--offset:27%}
+ #consulting .route-points button:nth-of-type(5){--offset:10%}
+ #consulting .route-points button:nth-of-type(4){flex-direction:row-reverse;align-self:end;margin:0 var(--offset) 0 0;padding-inline:.75rem 3px}
+}
+@container (min-width:25.01rem) and (max-width:31.99rem){
+ #consulting .route-points button:nth-of-type(1){--offset:31%}
+ #consulting .route-points button:nth-of-type(2){--offset:60%}
+ #consulting .route-points button:nth-of-type(3){--offset:43%}
+ #consulting .route-points button:nth-of-type(4){--offset:61%}
+ #consulting .route-points button:nth-of-type(5){--offset:10%}
+}
 #consulting .route-info{margin-top:.85rem;padding:.1rem 0 .1rem .9rem;border-left:2px solid var(--gold);line-height:1.48}
 #consulting .route-info b{display:block;color:var(--cyan);margin-bottom:.2em}
 #consulting .route-info div+div{margin-top:1rem}
