@@ -385,3 +385,7 @@ img {max-inline-size:100%}
 
 #portfolio .itu-heading{margin-bottom:.5em}
 #portfolio .itu-heading+.wallet-intro{margin-block:0 .6em}
+
+.person .portrait-photo {position:relative}
+.person .portrait-mark {position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:4px;color:#fff;font:700 15px/1 system-ui,sans-serif;pointer-events:none}
+.person .portrait-mark svg {width:19px;height:19px}
