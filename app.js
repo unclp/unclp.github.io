@@ -10,16 +10,11 @@ $('#menu').onclick = () => drawer.showModal();
 drawer.onclick = e => {
   if (e.target.closest('button,a') || e.target === drawer) drawer.close();
 };
-function activeLink(current){
- const page=document.documentElement.dataset.page;
- if(page==='home')return ['kontakt','wege'].includes(current)?'#'+current:location.hash==='#wege'?'#wege':'#start';
- return page==='ueber'?'#ueber':page==='insights'?'#insights':'index.html#wege';
-}
 function markSection() {
   const target = document.getElementById(location.hash.slice(1));
   const current = target?.closest('[data-nav]')?.dataset.nav || 'oekosystem';
   for (const a of document.querySelectorAll('header nav a')) {
-    if (a.getAttribute('href') === activeLink(current)) a.setAttribute('aria-current', 'location');
+    if (a.hash === '#' + current) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
   }
   if (!target) return;
@@ -55,7 +50,6 @@ addEventListener('pageshow', event=>{
 });
 theme.onclick = () => siteTheme.choose(root.dataset.theme==='dark'?'light':'dark');
 
-if(motion){
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const wordmark = createWordmark($('.brand'), {logo:document.body.dataset.logo, logoDelayMs:Number(document.body.dataset.delay)});
 let paused = preference.matches;
@@ -73,7 +67,6 @@ preference.addEventListener('change', () => { paused = preference.matches; syncM
 document.addEventListener('visibilitychange', syncMotion);
 new IntersectionObserver(syncMotion).observe(hero);
 syncMotion();
-}
 
 // Embedded originals exist only in the portable file. Decode on first expansion.
 for (const group of document.querySelectorAll('#material details')) {
@@ -112,16 +105,16 @@ picker.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()});
 document.addEventListener('click',e=>{if(!picker.contains(e.target)||e.target.closest('a'))picker.open=false});
 picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false});
 for (const link of picker.querySelectorAll('a[hreflang]')){
-  if(preferences.file && link.getAttribute("href").endsWith("/"))link.href+='index.html';
+  if(preferences.file)link.href+='index.html';
   link.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     const dest=new URL(link.href);
     if($('#remember-language').checked)rememberLanguage(link.hreflang);
     if(link.hreflang==='de' && !preferences.get())dest.search='?lang=de';
     dest.hash=location.hash;
-    if (document.documentElement.dataset.page === 'consulting') {
+    if (dest.hash === '#consulting') {
       const current = document.querySelector('.route-points [aria-pressed="true"]');
-      if(current)dest.searchParams.set('step',String([...document.querySelectorAll('.route-points button')].indexOf(current)+1));
+      if (current && /^[1-6]$/.test(current.textContent)) dest.searchParams.set('step',current.textContent);
     }
     e.preventDefault();
     location.assign(dest);
