@@ -385,3 +385,6 @@ img {max-inline-size:100%}
 #ueber .column { display:flow-root }
 #ueber .bio-rule { margin:28px 0; border:0; border-top:1px solid var(--rule) }
 #ueber #bio-heading { font-size:var(--h3); color:var(--cyan) }
+
+#portfolio .itu-heading{margin-bottom:.5em}
+#portfolio .itu-heading+.wallet-intro{margin-block:0 .6em}
