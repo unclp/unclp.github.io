@@ -4,14 +4,8 @@
 #snow-switch[aria-pressed=false] .slash{display:block}
 #snow-switch .slash{display:none}
 #season-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#season-greeting{position:relative;text-align:center;padding:24px var(--edge) 32px;background:linear-gradient(180deg,color-mix(in srgb,var(--cyan) 5%,var(--bg)),var(--bg));isolation:isolate}
-#season-greeting .ornament{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);margin-bottom:14px}
-#season-greeting .ornament::before,#season-greeting .ornament::after{content:"";height:1px;width:min(21vw,155px);background:linear-gradient(90deg,transparent,currentColor)}
-#season-greeting .ornament::after{transform:rotate(180deg)}
-#season-greeting svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.3}
-#season-greeting h2{font-size:clamp(1.32rem,2.1vw,1.8rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance;margin:0 auto}
-#season-greeting p{max-width:67ch;line-height:1.55;font-size:1.025rem;margin:12px auto;text-wrap:pretty}
-#season-greeting strong{font-size:1rem;color:var(--gold);font-weight:600}
+#season-greeting{padding:24px var(--edge) 32px}
+#season-greeting img{display:block;width:100%;height:auto;margin-inline:auto}
 #season-hat{pointer-events:none;transform:translate(240px,7px) rotate(10deg) scale(.86);transition:transform .4s ease}
 .brand[data-face=pi] #season-hat{transform:translate(248px,23px) rotate(10deg)}
 @media(max-width:1100px){#season-hat{transform:translate(240px,9px) rotate(9deg) scale(.76)}.brand[data-face=pi] #season-hat{transform:translate(248px,23px) rotate(9deg) scale(.76)}}
@@ -23,3 +17,12 @@
 .hero:has(#season-hat){padding-top:calc(12px + 2.25em)}
 @media(max-width:1100px){.hero:has(#season-hat){padding-top:calc(16px + min(3.9vw,22px))}}
 @media print, (forced-colors:active){.hero:has(#season-hat){padding-top:16px}}
+
+#season-greeting.text-greeting{position:relative;text-align:center;padding:24px var(--edge) 32px;background:linear-gradient(180deg,color-mix(in srgb,var(--cyan) 5%,var(--bg)),var(--bg));isolation:isolate}
+#season-greeting.text-greeting .ornament{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);margin-bottom:14px}
+#season-greeting.text-greeting .ornament::before,#season-greeting.text-greeting .ornament::after{content:"";height:1px;width:min(21vw,155px);background:linear-gradient(90deg,transparent,currentColor)}
+#season-greeting.text-greeting .ornament::after{transform:rotate(180deg)}
+#season-greeting.text-greeting svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.3}
+#season-greeting.text-greeting h2{font-size:clamp(1.32rem,2.1vw,1.8rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance;margin:0 auto}
+#season-greeting.text-greeting p{max-width:67ch;line-height:1.55;font-size:1.025rem;margin:12px auto;text-wrap:pretty}
+#season-greeting.text-greeting strong{font-size:1rem;color:var(--gold);font-weight:600}

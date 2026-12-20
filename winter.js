@@ -1,6 +1,21 @@
 (()=>{
 'use strict';
 const root=document.documentElement;
+// Match the CSP-protected theme bootstrap independently of the selected theme.
+  function isPhone(){
+    const ua=navigator.userAgent;
+    const touch=navigator.maxTouchPoints>0;
+    const appleTablet=/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+    if(appleTablet||/Tablet|PlayBook|Kindle|Silk\/|Nexus (7|9|10)\b|SM-T\w+/i.test(ua))return false;
+    if(/iPhone|iPod|Windows Phone/i.test(ua))return true;
+    if(/Android/i.test(ua))return /\bMobile\b/i.test(ua);
+    if(/Windows NT|Macintosh|CrOS/i.test(ua))return false;
+    if(navigator.userAgentData?.mobile||/\b(Mobile|Mobi|IEMobile)\b/i.test(ua))return true;
+    const shortSide=Math.min(screen.width,screen.height);
+    return touch && matchMedia('(pointer:coarse)').matches && shortSide>0 && shortSide<600;
+  }
+const phone=isPhone();
+const cardURL=new URL('assets/weihnachtsgruss.webp',document.currentScript.src);
 const text={
 de:['Wintereffekte','Frohe Weihnachten und einen guten Start ins neue Jahr.','Ich wünsche Ihnen und Ihren Familien erholsame Feiertage, inspirierende Begegnungen und einen zuversichtlichen Blick auf das kommende Jahr.'],
 en:['Winter effects','Merry Christmas and a happy New Year.','I wish you and your families a restful holiday season, inspiring conversations and a sense of optimism for the year ahead.'],
@@ -40,8 +55,18 @@ function update(){
  const greet=document.createElement('section');
  if(mode==='christmas'){
   brand.insertAdjacentHTML('beforeend',hat);
-  greet.id='season-greeting';greet.setAttribute('aria-labelledby','season-title');
-  greet.innerHTML='<div class="ornament">'+snow+'</div><h2 id="season-title">'+text[1]+'</h2><p>'+text[2]+'</p><strong>Peter Schmithuisen</strong>';
+  if(phone){
+    greet.className="text-greeting";
+    greet.id='season-greeting';greet.setAttribute('aria-labelledby','season-title');
+    greet.innerHTML='<div class="ornament">'+snow+'</div><h2 id="season-title">'+text[1]+'</h2><p>'+text[2]+'</p><strong>Peter Schmithuisen</strong>';
+  }else{
+    greet.id='season-greeting';
+    const card=new Image(2083,755);
+    card.alt=[text[1],text[2],'Peter Schmithuisen'].join(' ');
+    card.decoding='async';
+    card.src=cardURL.href;
+    greet.append(card);
+  }
   document.getElementById('wege').after(greet);
  }
  const canvas=document.createElement('canvas');canvas.id='season-art';canvas.setAttribute('aria-hidden','true');scene.append(canvas);
