@@ -31,7 +31,6 @@ section:focus,main:focus { outline:none }
 .skip:focus { top:1rem }
 header { display:flex; align-items:center; position:relative; z-index:3; gap:16px; padding:12px var(--edge) 8px; flex-wrap:wrap }
 #menu { display:grid;place-items:center;flex:none;width:44px;height:44px;color:var(--gold) }
-#theme-hint { font-size:.875rem; line-height:1.25; max-width:16ch; min-width:0; font-weight:600 }
 #menu svg { stroke-width:2.6 }
 #theme { display:flex; align-items:center; justify-content:space-between; border:1px solid #87909a; background:#10141bc9; border-radius:3rem; flex:none;min-height:44px;width:78px; padding:2px }
 #theme svg { width:48%; padding:6%; border-radius:50%; color:#fff }
@@ -301,7 +300,6 @@ footer { padding-block:2em; font-size:.95rem }
 .reading-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .area .availability{color:var(--cyan);font-size:1rem;font-weight:600}
 .mail-address a{display:inline-block;text-decoration:underline;text-underline-offset:.2em}
-@media(scripting:none){#theme-hint{display:none}}
 
 .person figcaption .career{margin:8px 0 0;font-size:1rem}
 .wallet-intro+.direct{margin:.35em 0}
@@ -357,7 +355,6 @@ img {max-inline-size:100%}
 @media(max-width:680px){
  :root {--gutter:clamp(16px,5vw,24px);--section:40px;--h1:clamp(28px,7vw,36px);--h2:clamp(24px,6.6vw,32px)}
  header {gap:8px}
- #theme-hint {flex:1 1 6rem;max-width:16ch}
  #wege,#oekosystem,#ueber,#material .library-heading {grid-template-columns:minmax(0,1fr);gap:24px}
  #wege,#oekosystem {padding-block:24px;gap:0}
  #wege a,#oekosystem a {padding:16px 0 16px 56px;gap:4px}
