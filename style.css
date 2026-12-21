@@ -378,6 +378,7 @@ img {max-inline-size:100%}
  #motion {grid-column:1/-1;right:var(--edge);bottom:12px}
 }
 @media(max-width:680px){
+ #intro .desktop-break {display:none}
  :root {--gutter:clamp(16px,5vw,24px);--section:40px;--h1:clamp(28px,7vw,36px);--h2:clamp(24px,6.6vw,32px)}
  header {gap:8px}
  #wege,#oekosystem,#ueber,#material .library-heading {grid-template-columns:minmax(0,1fr);gap:24px}
