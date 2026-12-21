@@ -20,8 +20,8 @@ const preferences=(()=>{
   if(legacy){
     try{history.replaceState(null,'',location.pathname+location.search+(legacy[1]?'#'+legacy[1]:''))}catch{}
   }
-  const first=(navigator.languages?.[0]||navigator.language||'de').toLowerCase().split('-')[0];
-  const target=get()||first;
+  // Only an explicit saved choice may redirect a direct homepage visit.
+  const target=get();
   if(!legacy&&!location.hash&&document.documentElement.lang==='de'&&target!=='de'&&languages.includes(target)&&!location.search){
     location.replace(target+'/'+(file?'index.html':''));
   }
