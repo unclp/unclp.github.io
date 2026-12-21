@@ -74,7 +74,7 @@ jobs:
                   assert control.count() == 0
                   context.close(); return
               if not privacy.evaluate('(el) => el.open'):
-                  privacy.locator('summary').click()
+                  privacy.locator(':scope > summary').click()
               assert control.count() == 1 and not control.is_checked()
               if gpc:
                   assert control.is_disabled()
@@ -97,7 +97,7 @@ jobs:
               assert 'NOT_A_REAL_SECRET' not in json.dumps(received)
               privacy = page.locator('#datenschutz')
               if not privacy.evaluate('(el) => el.open'):
-                  privacy.locator('summary').click()
+                  privacy.locator(':scope > summary').click()
               page.locator('#traffic-consent input').uncheck()
               before = len(received)
               page.goto(origin+'/')
