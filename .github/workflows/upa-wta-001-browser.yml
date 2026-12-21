@@ -1,0 +1,113 @@
+name: UPA-WTA-001 browser acceptance (synthetic only)
+on:
+  push:
+    branches:
+      - feature/upa-wta-001-analytics
+    paths:
+      - traffic.js
+      - index.html
+      - en/index.html
+      - fr/index.html
+      - nl/index.html
+      - .github/workflows/upa-wta-001-browser.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Chromium test environment
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Real browser, repository HTML and CSP, fully mocked network
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+          import json, mimetypes, re
+          from playwright.sync_api import sync_playwright
+          root = Path.cwd().resolve()
+          src = (root / 'traffic.js').read_text(encoding='utf-8')
+          origin = 'https://unclp.github.io'
+          match = re.search(r"enabled:false, endpoint:'([^']+)'", src)
+          assert match, 'Client must remain disabled and declare collector endpoint'
+          endpoint = match.group(1)
+          enabled = src.replace('enabled:false', 'enabled:true', 1)
+          def run(browser, active, gpc=False):
+              context = browser.new_context(viewport={'width': 1280, 'height': 850})
+              if gpc:
+                  context.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{value:true})")
+              received = []
+              def intercept(route):
+                  url = route.request.url
+                  u = urlparse(url)
+                  if url == endpoint:
+                      received.append({'body':json.loads(route.request.post_data), 'headers':route.request.headers})
+                      route.fulfill(status=204, headers={'Access-Control-Allow-Origin':origin})
+                      return
+                  if u.scheme != 'https' or u.netloc != 'unclp.github.io':
+                      route.abort(); return
+                  path = unquote(u.path)
+                  if path.endswith('/'): path += 'index.html'
+                  f = (root / path.lstrip('/')).resolve()
+                  if not f.is_relative_to(root) or not f.is_file() or f.suffix not in ('.html','.css','.js'):
+                      route.fulfill(status=404, body=''); return
+                  if f == root/'traffic.js':
+                      route.fulfill(content_type='application/javascript', body=enabled if active else src)
+                  else:
+                      route.fulfill(content_type=mimetypes.guess_type(str(f))[0] or 'text/plain', body=f.read_bytes())
+              context.route('**/*', intercept)
+              page = context.new_page()
+              page.goto(origin+'/?synthetic=NOT_A_REAL_SECRET')
+              page.wait_for_timeout(300)
+              assert not received
+              privacy = page.locator('#datenschutz')
+              assert privacy.count() == 1
+              control = page.locator('#traffic-consent input')
+              if not active:
+                  assert control.count() == 0
+                  context.close(); return
+              if not privacy.evaluate('(el) => el.open'):
+                  privacy.locator('summary').click()
+              assert control.count() == 1 and not control.is_checked()
+              if gpc:
+                  assert control.is_disabled()
+                  context.close(); return
+              control.check()
+              page.wait_for_timeout(300)
+              assert len(received) == 1, received
+              expected = {'type':'view','language':'de','source':'direct-or-unknown','viewport':'large'}
+              assert received[0]['body'] == expected, received[0]
+              assert 'referer' not in received[0]['headers'] and 'cookie' not in received[0]['headers']
+              first_link = page.locator('a[href="#consulting"]:visible').first
+              first_link.click()
+              page.wait_for_timeout(300)
+              assert received[-1]['body'] == {'type':'action','action':'consulting'}
+              for language in ('en','fr','nl'):
+                  page.goto(origin+'/'+language+'/?synthetic=NOT_A_REAL_SECRET')
+                  page.wait_for_timeout(300)
+                  assert page.locator('#traffic-consent input').is_checked()
+                  assert received[-1]['body']['language'] == language
+              assert 'NOT_A_REAL_SECRET' not in json.dumps(received)
+              privacy = page.locator('#datenschutz')
+              if not privacy.evaluate('(el) => el.open'):
+                  privacy.locator('summary').click()
+              page.locator('#traffic-consent input').uncheck()
+              before = len(received)
+              page.goto(origin+'/')
+              page.wait_for_timeout(300)
+              assert len(received) == before
+              assert not page.locator('#traffic-consent input').is_checked()
+              context.close()
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              run(browser,False); run(browser,True); run(browser,True,gpc=True)
+              browser.close()
+          print('PASS: disabled client, no consent, opt-in, real site markup and CSP, scoped payload, trusted click, four languages, revocation, GPC. All network intercepted.')
+          PY
