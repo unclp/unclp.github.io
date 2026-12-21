@@ -58,7 +58,7 @@ function update(){
   if(phone){
     greet.className="text-greeting";
     greet.id='season-greeting';greet.setAttribute('aria-labelledby','season-title');
-    greet.innerHTML='<div class="ornament">'+snow+'</div><h2 id="season-title">'+text[1]+'</h2><p>'+text[2]+'</p><strong>Peter Schmithuisen</strong>';
+    greet.innerHTML='<div class="ornament">'+snow.replace('<path class="slash" d="M3 3l26 26"/>','')+'</div><h2 id="season-title">'+text[1]+'</h2><p>'+text[2]+'</p><strong>Peter Schmithuisen</strong>';
   }else{
     greet.id='season-greeting';
     const card=new Image(2083,755);
