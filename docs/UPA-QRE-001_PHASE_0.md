@@ -1,13 +1,13 @@
 # UPA-QRE-001 — Phase 0: Repository and conflict assessment
 
-**Status:** Ready for review; no later phase started  
-**Evidence checked:** 2026-12-26  
-**Repository:** `unclp/unclp.github.io` (public)  
+**Status:** Ready for review; no later phase started
+**Evidence checked:** 2026-12-26
+**Repository:** `unclp/unclp.github.io` (public)
 **Working branch:** `feature/upa-qre-001`, created from `main` at `eb55500417f8ee7016a787f10bfdb64ea3d887ee`
 
-**Project owner:** Peter Schmithuisen  
-**Final review and release authority:** Peter Schmithuisen  
-**Execution agent:** GitHub Copilot  
+**Project owner:** Peter Schmithuisen
+**Final review and release authority:** Peter Schmithuisen
+**Execution agent:** GitHub Copilot
 **Formal Phase 0 acceptance:** NOT ACCEPTED — awaiting explicit approval from the named review authority
 
 ## Phase 0 reporting standard
@@ -18,7 +18,7 @@
 | PHASE ID | Phase 0 |
 | EXECUTION STATUS | Ready for human review; implementation complete only to the Phase 0 evidence scope |
 | BASELINE COMMIT | `eb55500417f8ee7016a787f10bfdb64ea3d887ee` |
-| CURRENT COMMIT | See Git state until this evidence is committed |
+| CURRENT COMMIT | `915da48` is the evidence commit created for this Phase 0 report; use `git rev-parse HEAD` for the later branch head |
 | FILES CREATED | `docs/UPA-QRE-001_PHASE_0.md` |
 | FILES MODIFIED | None in the repository baseline before this evidence file |
 | TESTS EXECUTED | No implementation tests were authorized or executed; repository and GitHub read-only checks were executed |
