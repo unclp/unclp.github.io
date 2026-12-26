@@ -1,0 +1,30 @@
+name: UPA-QRE-001 quality gates (non-deploying)
+
+on:
+  push:
+    branches:
+      - feature/upa-qre-001
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run Phase 1 diagnostics
+        run: python scripts/phase1_diagnostics.py --root .
+      - name: Run static quality gates
+        run: python scripts/quality_validator.py --root .
