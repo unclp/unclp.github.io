@@ -28,7 +28,7 @@ These are proposals only. Ruleset availability, plan capabilities, and administr
 
 - Automated local checks: PASS (17 tests, diagnostics, static validator).
 - Path isolation tests for PR #1 and PR #13: PASS.
-- Draft PR hosted `quality` check: PASS on PR SHA `b495facc2eeaf4c220043f9df5b141881611440c` in [run 52163443266](https://github.com/unclp/unclp.github.io/actions/runs/52163443266). Human review and release approval remain pending.
+- Draft PR hosted `quality` check: PASS on PR SHA `9187904bccf399b96ed439a24277a958b85a3a62` in [run 52163692819](https://github.com/unclp/unclp.github.io/actions/runs/52163692819). Human review and release approval remain pending.
 - Independent reviewer approval: pending.
 - Human release approval: pending.
 - Merge/deployment authorization: not requested or performed by this work order.

@@ -27,7 +27,7 @@ The four UPA-QRE-001 post-merge reports were copied byte-for-byte into `docs/evi
 - Local suite: 17 unit/integration tests passed, including the synthetic-marker false-positive regression.
 - Local branch diagnostics and static validator: PASS.
 - Exact-main-tree replay at `e4737b23a9f6034885bf43878d5b39101f87830b`: PASS in a disposable detached clone, using the updated scripts.
-- Hosted draft-PR CI: `quality` PASS on PR SHA `b495facc2eeaf4c220043f9df5b141881611440c`; [run 52163443266](https://github.com/unclp/unclp.github.io/actions/runs/52163443266) completed all steps successfully.
+- Hosted draft-PR CI: `quality` PASS on PR SHA `9187904bccf399b96ed439a24277a958b85a3a62`; [run 52163692819](https://github.com/unclp/unclp.github.io/actions/runs/52163692819) completed all steps successfully.
 - No code, test, or workflow changes followed the implementation commit; later commits update reports and evidence references only.
 - Workflow permissions remain `contents: read`; checkout does not persist credentials. No secrets, external services, or deployment steps were introduced.
 

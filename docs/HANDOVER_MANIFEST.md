@@ -8,7 +8,7 @@
 
 **Technical status:** PASS for the implemented and hosted-validated code/workflow; human review and release approval remain pending.
 
-**Hosted CI:** `quality` passed on PR SHA `b495facc2eeaf4c220043f9df5b141881611440c` in [run 52163443266](https://github.com/unclp/unclp.github.io/actions/runs/52163443266). Subsequent commit changes only the evidence/status reports; source, tests, and workflow are unchanged.
+**Hosted CI:** `quality` passed on PR SHA `9187904bccf399b96ed439a24277a958b85a3a62` in [run 52163692819](https://github.com/unclp/unclp.github.io/actions/runs/52163692819). Subsequent commit changes only the evidence/status reports; source, tests, and workflow are unchanged.
 
 ## Deliverables
 
