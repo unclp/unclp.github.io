@@ -28,7 +28,7 @@ These are proposals only. Ruleset availability, plan capabilities, and administr
 
 - Automated local checks: PASS (17 tests, diagnostics, static validator).
 - Path isolation tests for PR #1 and PR #13: PASS.
-- Draft PR hosted checks: pending.
+- Draft PR hosted `quality` check: PASS on implementation SHA `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f`; report-only edits followed without code/workflow changes.
 - Independent reviewer approval: pending.
 - Human release approval: pending.
 - Merge/deployment authorization: not requested or performed by this work order.

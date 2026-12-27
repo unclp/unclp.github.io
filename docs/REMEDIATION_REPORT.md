@@ -1,6 +1,6 @@
 # UPA-QRE-002 - Quality Gate Remediation Report
 
-**Technical status:** CONDITIONAL PASS pending the draft PR's hosted CI result
+**Technical status:** PASS for implementation and hosted CI; human acceptance remains pending
 
 **Branch:** `feature/upa-qre-002-ci-hardening`
 
@@ -27,7 +27,8 @@ The four UPA-QRE-001 post-merge reports were copied byte-for-byte into `docs/evi
 - Local suite: 17 unit/integration tests passed, including the synthetic-marker false-positive regression.
 - Local branch diagnostics and static validator: PASS.
 - Exact-main-tree replay at `e4737b23a9f6034885bf43878d5b39101f87830b`: PASS in a disposable detached clone, using the updated scripts.
-- Hosted draft-PR CI: pending final execution record.
+- Hosted draft-PR CI: `quality` PASS on implementation SHA `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f`; [run 52163195489](https://github.com/unclp/unclp.github.io/actions/runs/52163195489) completed all steps successfully.
+- No code, test, or workflow changes followed that validated SHA; the final update is limited to reports and evidence references.
 - Workflow permissions remain `contents: read`; checkout does not persist credentials. No secrets, external services, or deployment steps were introduced.
 
 ## Residual risk

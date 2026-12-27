@@ -44,4 +44,4 @@ The validator still identifies protected paths when they are changed in a QRE PR
 | PR #1 file-scope simulation | PASS - filtered out |
 | PR #13 file-scope simulation | PASS - filtered out |
 | Relevant QRE path trigger simulation | PASS |
-| Hosted CI on this draft PR | Pending |
+| Hosted CI on this draft PR | PASS - `quality` job, [run 52163195489](https://github.com/unclp/unclp.github.io/actions/runs/52163195489), validated code SHA `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f` |

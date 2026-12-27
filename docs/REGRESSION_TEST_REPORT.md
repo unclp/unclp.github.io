@@ -34,7 +34,7 @@
 - `python scripts/phase1_diagnostics.py --root . --base-ref origin/main`: PASS on the feature worktree baseline at test time.
 - `python scripts/quality_validator.py --root . --base-ref origin/main`: PASS, zero findings.
 - Current-main replay against the exact `e4737b23a9f6034885bf43878d5b39101f87830b` source tree in a disposable detached clone: PASS for diagnostics and static validator.
-- Hosted CI result for the draft PR: pending.
+- Hosted PR #16 `quality` check: PASS on implementation SHA `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f`; all job steps succeeded in [run 52163195489](https://github.com/unclp/unclp.github.io/actions/runs/52163195489).
 
 Static checks do not constitute full browser, accessibility, motion-device, legal/privacy, or search-index validation.
 

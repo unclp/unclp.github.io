@@ -4,9 +4,11 @@
 
 **Base:** `main` at `e4737b23a9f6034885bf43878d5b39101f87830b`
 
-**Draft PR:** to be recorded at handoff
+**Draft PR:** [#16](https://github.com/unclp/unclp.github.io/pull/16), targeting `main`
 
-**Technical status:** CONDITIONAL PASS pending hosted CI and final evidence update
+**Technical status:** PASS for the implemented and hosted-validated code/workflow; human review and release approval remain pending.
+
+**Hosted CI:** `quality` passed on implementation SHA `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f` in [run 52163195489](https://github.com/unclp/unclp.github.io/actions/runs/52163195489). Subsequent commit changes only the evidence/status reports; source, tests, and workflow are unchanged.
 
 ## Deliverables
 
