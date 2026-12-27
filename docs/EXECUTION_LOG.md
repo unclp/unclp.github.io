@@ -6,7 +6,7 @@
 - Branch created from `main`: `feature/upa-qre-002-ci-hardening`.
 - Baseline: `e4737b23a9f6034885bf43878d5b39101f87830b`.
 - Model: Auto mode; exact dynamically selected model is not exposed.
-- Elapsed time through hosted CI and evidence verification: approximately 16 minutes 45 seconds (20:41:03-20:57:47 +01:00).
+- Elapsed time through the latest hosted CI result: approximately 18 minutes 42 seconds (20:41:03-20:59:45 +01:00).
 - Token/credit/CPU consumption: not available at task granularity. No paid services or package installation used.
 
 ## Actions and outcomes
@@ -20,8 +20,9 @@
 7. Replayed diagnostics and static validator against exact current main in a disposable detached clone; both passed. Temporary clone removed.
 8. Workflow path-filter tests exclude PR #1 and PR #13 while selecting relevant QRE code.
 9. Committed implementation and reports at `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f` and pushed to `feature/upa-qre-002-ci-hardening`.
-10. Opened [draft PR #16](https://github.com/unclp/unclp.github.io/pull/16) targeting `main`. Hosted `quality` check passed on the implementation SHA in [run 52163195489](https://github.com/unclp/unclp.github.io/actions/runs/52163195489); checkout, Python setup, unit tests, diagnostics, and static gates all succeeded.
-11. Final report edits record the hosted result only; no implementation, test, or workflow source changed after the validated SHA. No hosted check was run for those report-only edits because documentation is outside the workflow path filter.
+10. Opened [draft PR #16](https://github.com/unclp/unclp.github.io/pull/16) targeting `main`. Hosted `quality` check passed on implementation SHA `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f` in [run 52163195489](https://github.com/unclp/unclp.github.io/actions/runs/52163195489).
+11. Report-only synchronization also triggered the workflow because GitHub applies the path filter to the aggregate PR change set. The latest hosted `quality` check passed on PR SHA `b495facc2eeaf4c220043f9df5b141881611440c` in [run 52163443266](https://github.com/unclp/unclp.github.io/actions/runs/52163443266); checkout, Python setup, unit tests, diagnostics, and static gates all succeeded.
+12. No diagnostic, test, or workflow source changed after the implementation commit. A further report-only synchronization may trigger another check for the same aggregate-path reason.
 
 ## Restrictions
 

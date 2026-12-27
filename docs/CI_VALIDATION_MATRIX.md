@@ -29,7 +29,7 @@ The validator still identifies protected paths when they are changed in a QRE PR
 ## History, permissions, and actions
 
 - `actions/checkout` fetches full history (`fetch-depth: 0`) and uses `persist-credentials: false`.
-- The exact GitHub base SHA and candidate head SHA are passed as command arguments. Initial-push all-zero base is not a trigger because the workflow is PR-only.
+- The exact GitHub base SHA and candidate head SHA are passed as command arguments. Initial-push all-zero base is not a trigger because the workflow is PR-only. GitHub evaluates `paths` against the aggregate PR file set, so later documentation-only synchronizations of this QRE PR also rerun the workflow.
 - Diagnostics computes and records the merge-base. Missing refs, diff errors, or unrelated histories produce `BLOCKED`; they are never translated into a changed-file list.
 - Workflow token permission is `contents: read` only. No secrets, write token permissions, publish, merge, deployment, or external-account steps are present.
 - `actions/checkout` v7.0.1 is pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1`.
@@ -44,4 +44,4 @@ The validator still identifies protected paths when they are changed in a QRE PR
 | PR #1 file-scope simulation | PASS - filtered out |
 | PR #13 file-scope simulation | PASS - filtered out |
 | Relevant QRE path trigger simulation | PASS |
-| Hosted CI on this draft PR | PASS - `quality` job, [run 52163195489](https://github.com/unclp/unclp.github.io/actions/runs/52163195489), validated code SHA `fe09c87a2f3cc2181df5d3bd710b42e24a5e434f` |
+| Hosted CI on this draft PR | PASS - `quality` job, [run 52163443266](https://github.com/unclp/unclp.github.io/actions/runs/52163443266), validated PR SHA `b495facc2eeaf4c220043f9df5b141881611440c` |
