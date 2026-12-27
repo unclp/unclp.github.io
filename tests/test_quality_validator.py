@@ -1,9 +1,8 @@
 import tempfile
 import unittest
-from html.parser import HTMLParser
 from pathlib import Path
 
-from scripts.quality_validator import protected_changes, validate_html, validate_static
+from scripts.quality_validator import validate, validate_html, validate_static
 
 
 class QualityValidatorTests(unittest.TestCase):
@@ -39,6 +38,24 @@ class QualityValidatorTests(unittest.TestCase):
             (root / "app.js").write_text("const gtag = true;", encoding="utf-8")
             findings = validate_static(root)
             self.assertTrue(any(item["id"] == "PRIV-002" for item in findings))
+
+    def test_documented_synthetic_tracking_marker_is_not_treated_as_live_code(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "docs" / "test-report.md").write_text(
+                "Synthetic fixture: gtag should be detected in JavaScript only.",
+                encoding="utf-8",
+            )
+            findings = validate_static(root)
+            self.assertFalse(any(item["id"] == "PRIV-002" for item in findings))
+
+    def test_missing_git_baseline_is_blocked_explicitly(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = validate(Path(directory), base_sha="0" * 40)
+            self.assertEqual(report["execution_status"], "BLOCKED")
+            baseline = next(item for item in report["findings"] if item["id"] == "REPO-BASE-001")
+            self.assertEqual(baseline["status"], "BLOCKED")
 
 
 if __name__ == "__main__":

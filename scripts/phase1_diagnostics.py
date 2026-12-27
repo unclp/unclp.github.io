@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import os
 import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 import xml.etree.ElementTree as ET
 
-BASELINE_COMMIT = "eb55500417f8ee7016a787f10bfdb64ea3d887ee"
 PROTECTED_FILES = (
     "index.html",
+    "en/index.html",
+    "fr/index.html",
+    "nl/index.html",
     "traffic.js",
     ".github/workflows/upa-wta-001-browser.yml",
+    "docs/SEO_GOVERNANCE_STANDARD.md",
 )
 
 
@@ -44,15 +48,135 @@ def git_value(root, *args):
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
+def resolve_git_context(root, base_sha=None, head_sha=None, base_ref=None):
+    """Resolve exact CI or local comparison commits without guessing on errors."""
+    head_spec = head_sha or os.environ.get("UPA_QRE_HEAD_SHA") or os.environ.get("GITHUB_SHA") or "HEAD"
+    base_spec = base_sha or os.environ.get("UPA_QRE_BASE_SHA") or os.environ.get("GITHUB_BASE_SHA")
+    source = "explicit"
+
+    if not base_spec:
+        before = os.environ.get("GITHUB_EVENT_BEFORE")
+        if before and set(before) != {"0"}:
+            base_spec = before
+            source = "push-before"
+
+    if not base_spec:
+        ref = base_ref or os.environ.get("UPA_QRE_BASE_REF") or os.environ.get("GITHUB_BASE_REF")
+        if ref:
+            base_spec = ref
+            source = "base-ref"
+        else:
+            for candidate in ("origin/main", "main"):
+                if run_git(root, "rev-parse", "--verify", f"{candidate}^{{commit}}").returncode == 0:
+                    base_spec = candidate
+                    source = "default-main"
+                    break
+
+    if not base_spec:
+        return {
+            "status": "BLOCKED",
+            "error": "No comparison base was supplied and neither origin/main nor main exists.",
+            "base_spec": None,
+            "head_spec": head_spec,
+            "base_sha": None,
+            "head_sha": None,
+            "merge_base": None,
+            "branch": git_value(root, "branch", "--show-current"),
+            "source": source,
+            "changed_files": [],
+        }
+
+    resolved = {}
+    for label, spec in (("base", base_spec), ("head", head_spec)):
+        result = run_git(root, "rev-parse", "--verify", f"{spec}^{{commit}}")
+        if result.returncode != 0:
+            return {
+                "status": "BLOCKED",
+                "error": f"Cannot resolve {label} commit {spec!r}; fetch sufficient history or pass a valid SHA.",
+                "base_spec": base_spec,
+                "head_spec": head_spec,
+                "base_sha": None,
+                "head_sha": None,
+                "merge_base": None,
+                "branch": git_value(root, "branch", "--show-current"),
+                "source": source,
+                "changed_files": [],
+            }
+        resolved[label] = result.stdout.strip()
+
+    merge_base_result = run_git(root, "merge-base", resolved["base"], resolved["head"])
+    if merge_base_result.returncode != 0:
+        return {
+            "status": "BLOCKED",
+            "error": "The selected base and head have no available merge-base; ensure complete compatible history is fetched.",
+            "base_spec": base_spec,
+            "head_spec": head_spec,
+            "base_sha": resolved["base"],
+            "head_sha": resolved["head"],
+            "merge_base": None,
+            "branch": git_value(root, "branch", "--show-current"),
+            "source": source,
+            "changed_files": [],
+        }
+
+    merge_base = merge_base_result.stdout.strip()
+    diff_result = run_git(root, "diff", "--name-only", "--no-renames", merge_base, resolved["head"], "--")
+    if diff_result.returncode != 0:
+        return {
+            "status": "BLOCKED",
+            "error": "Git could not calculate the base-to-head file diff.",
+            "base_spec": base_spec,
+            "head_spec": head_spec,
+            "base_sha": resolved["base"],
+            "head_sha": resolved["head"],
+            "merge_base": merge_base,
+            "branch": git_value(root, "branch", "--show-current"),
+            "source": source,
+            "changed_files": [],
+        }
+
+    worktree_diff = run_git(root, "diff", "--name-only", "--no-renames", resolved["head"], "--")
+    untracked = run_git(root, "ls-files", "--others", "--exclude-standard")
+    if worktree_diff.returncode != 0 or untracked.returncode != 0:
+        return {
+            "status": "BLOCKED",
+            "error": "Git could not determine staged, unstaged, or untracked workspace changes.",
+            "base_spec": base_spec,
+            "head_spec": head_spec,
+            "base_sha": resolved["base"],
+            "head_sha": resolved["head"],
+            "merge_base": merge_base,
+            "branch": git_value(root, "branch", "--show-current"),
+            "source": source,
+            "changed_files": [],
+        }
+    changed_files = set(line for line in diff_result.stdout.splitlines() if line)
+    changed_files.update(line for line in worktree_diff.stdout.splitlines() if line)
+    changed_files.update(line for line in untracked.stdout.splitlines() if line)
+
+    return {
+        "status": "PASS",
+        "error": None,
+        "base_spec": base_spec,
+        "head_spec": head_spec,
+        "base_sha": resolved["base"],
+        "head_sha": resolved["head"],
+        "merge_base": merge_base,
+        "branch": git_value(root, "branch", "--show-current"),
+        "source": source,
+        "changed_files": sorted(changed_files),
+    }
+
+
 def local_reference_exists(root, html_file, reference):
     parsed = urlparse(reference)
     if parsed.scheme or parsed.netloc or reference.startswith(("data:", "mailto:", "tel:", "javascript:", "#")):
         return True
-    path_text = parsed.path
+    path_text = unquote(parsed.path)
     if not path_text:
         return True
-    base = html_file.parent
-    target = (base / path_text).resolve()
+    target = (root / path_text.lstrip("/") if path_text.startswith("/")
+              else html_file.parent / path_text).resolve()
     if not target.is_relative_to(root.resolve()):
         return False
     if target.exists():
@@ -106,68 +230,66 @@ def inspect_sitemap(root):
     return missing
 
 
-def protected_changes(root):
-    changed = []
-    for path in PROTECTED_FILES:
-        result = run_git(root, "diff", "--quiet", BASELINE_COMMIT, "--", path)
-        if result.returncode != 0:
-            changed.append(path)
-    return changed
-
-
-def diagnose(root):
+def diagnose(root, base_sha=None, head_sha=None, base_ref=None):
     status = run_git(root, "status", "--porcelain")
-    head = git_value(root, "rev-parse", "HEAD")
-    branch = git_value(root, "branch", "--show-current")
+    context = resolve_git_context(root, base_sha, head_sha, base_ref)
+    branch = context["branch"]
     missing_references = inspect_references(root)
     sitemap_issues = inspect_sitemap(root)
-    protected = protected_changes(root)
+    protected = sorted(set(PROTECTED_FILES).intersection(context["changed_files"]))
+    context_status = context["status"]
     checks = {
-        "baseline_commit": {
-            "expected": BASELINE_COMMIT,
-            "actual": git_value(root, "merge-base", "HEAD", BASELINE_COMMIT),
-            "pass": git_value(root, "merge-base", "HEAD", BASELINE_COMMIT) == BASELINE_COMMIT,
-        },
-        "working_branch": {
-            "expected": "feature/upa-qre-001",
-            "actual": branch,
-            "pass": branch == "feature/upa-qre-001",
+        "comparison_context": {
+            "status": context_status,
+            "error": context["error"],
+            "base_sha": context["base_sha"],
+            "head_sha": context["head_sha"],
+            "merge_base": context["merge_base"],
+            "source": context["source"],
+            "branch": branch or None,
         },
         "protected_files": {
+            "status": "BLOCKED" if context_status == "BLOCKED" else "FAIL" if protected else "PASS",
             "changed": protected,
             "pass": not protected,
         },
         "local_html_references": {
+            "status": "FAIL" if missing_references else "PASS",
             "missing": missing_references,
             "pass": not missing_references,
         },
         "sitemap_targets": {
+            "status": "FAIL" if sitemap_issues else "PASS",
             "issues": sitemap_issues,
             "pass": not sitemap_issues,
         },
     }
+    values = [check["status"] for check in checks.values()]
+    execution_status = "BLOCKED" if "BLOCKED" in values else "FAIL" if "FAIL" in values else "PASS"
     return {
         "work_order": "UPA-QRE-001",
         "phase": "1",
-        "execution_status": "NOT VERIFIED",
-        "baseline_commit": BASELINE_COMMIT,
-        "current_commit": head,
-        "branch": branch,
+        "execution_status": execution_status,
+        "baseline_commit": context["base_sha"],
+        "current_commit": context["head_sha"],
+        "branch": branch or None,
         "working_tree_porcelain": status.stdout if status.returncode == 0 else "git status unavailable",
         "checks": checks,
-        "all_pass": all(check["pass"] for check in checks.values()),
+        "all_pass": execution_status == "PASS",
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description="UPA-QRE-001 Phase 1 local diagnostics")
     parser.add_argument("--root", default=".", help="Repository root")
+    parser.add_argument("--base-sha", help="Exact comparison base commit (CI pull-request/push context)")
+    parser.add_argument("--head-sha", help="Exact commit under test; defaults to GITHUB_SHA or HEAD")
+    parser.add_argument("--base-ref", help="Local base ref; defaults to GITHUB_BASE_REF or origin/main")
     args = parser.parse_args()
     root = Path(args.root).resolve()
-    report = diagnose(root)
-    report["execution_status"] = "PASS" if report["all_pass"] else "FAIL"
+    report = diagnose(root, args.base_sha, args.head_sha, args.base_ref)
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    return 0 if report["all_pass"] else 1
+    return 0 if report["execution_status"] == "PASS" else 2 if report["execution_status"] == "BLOCKED" else 1
 
 
 if __name__ == "__main__":
