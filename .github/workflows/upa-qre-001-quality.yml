@@ -1,4 +1,4 @@
-name: UPA-QRE-002 CI hardening quality gates (non-deploying)
+name: UPA-QRE-003 editorial quality gates (non-deploying)
 
 on:
   pull_request:
@@ -9,6 +9,14 @@ on:
       - scripts/**
       - tests/**
       - requirements-phase1.txt
+      - index.html
+      - en/index.html
+      - fr/index.html
+      - nl/index.html
+      - publikationen/statement-of-purpose-de.pdf
+      - traffic.js
+      - .github/workflows/upa-wta-001-browser.yml
+      - docs/SEO_GOVERNANCE_STANDARD.md
 
 permissions:
   contents: read

@@ -6,8 +6,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 if __package__:
+    from .editorial import editorial_pages
     from .phase1_diagnostics import PROTECTED_FILES, resolve_git_context
 else:
+    from editorial import editorial_pages
     from phase1_diagnostics import PROTECTED_FILES, resolve_git_context
 
 
@@ -107,7 +109,8 @@ def validate(root, base_sha=None, head_sha=None, base_ref=None):
     if context["status"] == "BLOCKED":
         findings.append({"id": "REPO-BASE-001", "severity": "HIGH", "file": ".git",
                          "finding": context["error"], "status": "BLOCKED"})
-    protected = sorted(set(PROTECTED_FILES).intersection(context["changed_files"]))
+    editorial = editorial_pages(root, context)
+    protected = sorted(set(PROTECTED_FILES).intersection(context["changed_files"]) - set(editorial))
     if protected:
         findings.append({"id": "CONFLICT-001", "severity": "CRITICAL", "file": ", ".join(protected),
                          "finding": "Protected conflict file changed from resolved merge-base",
@@ -127,6 +130,7 @@ def validate(root, base_sha=None, head_sha=None, base_ref=None):
     return {
         "work_order": "UPA-QRE-001",
         "phase": "1-5",
+        "editorial_pages": editorial,
         "execution_status": status,
         "baseline_commit": context["base_sha"],
         "current_commit": context["head_sha"],

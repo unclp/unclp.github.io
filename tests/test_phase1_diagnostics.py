@@ -181,7 +181,7 @@ class Phase1DiagnosticsTests(unittest.TestCase):
             self.assertEqual(result["execution_status"], "FAIL")
             self.assertEqual(result["checks"]["protected_files"]["changed"], ["index.html"])
 
-    def test_workflow_scope_excludes_pr1_and_pr13_but_includes_quality_changes(self):
+    def test_workflow_checks_quality_and_all_protected_files_without_deploying(self):
         workflow = (Path(__file__).parents[1] / ".github" / "workflows" /
                     "upa-qre-001-quality.yml").read_text(encoding="utf-8")
         self.assertNotIn("\n  push:\n", workflow)
@@ -196,10 +196,8 @@ class Phase1DiagnosticsTests(unittest.TestCase):
         self.assertTrue(selected("scripts/phase1_diagnostics.py"))
         self.assertTrue(selected("tests/test_phase1_diagnostics.py"))
         self.assertTrue(selected(".github/workflows/upa-qre-001-quality.yml"))
-        self.assertFalse(selected("index.html"))
-        self.assertFalse(selected("traffic.js"))
-        self.assertFalse(selected(".github/workflows/upa-wta-001-browser.yml"))
-        self.assertFalse(selected("docs/SEO_GOVERNANCE_STANDARD.md"))
+        for path in (*PROTECTED_FILES, "publikationen/statement-of-purpose-de.pdf"):
+            self.assertTrue(selected(path), path)
 
 
 if __name__ == "__main__":

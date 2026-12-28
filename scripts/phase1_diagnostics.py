@@ -9,6 +9,12 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .editorial import editorial_pages
+else:
+    from editorial import editorial_pages
+
+
 PROTECTED_FILES = (
     "index.html",
     "en/index.html",
@@ -236,7 +242,8 @@ def diagnose(root, base_sha=None, head_sha=None, base_ref=None):
     branch = context["branch"]
     missing_references = inspect_references(root)
     sitemap_issues = inspect_sitemap(root)
-    protected = sorted(set(PROTECTED_FILES).intersection(context["changed_files"]))
+    editorial = editorial_pages(root, context)
+    protected = sorted(set(PROTECTED_FILES).intersection(context["changed_files"]) - set(editorial))
     context_status = context["status"]
     checks = {
         "comparison_context": {
@@ -269,6 +276,7 @@ def diagnose(root, base_sha=None, head_sha=None, base_ref=None):
     return {
         "work_order": "UPA-QRE-001",
         "phase": "1",
+        "editorial_pages": editorial,
         "execution_status": execution_status,
         "baseline_commit": context["base_sha"],
         "current_commit": context["head_sha"],
