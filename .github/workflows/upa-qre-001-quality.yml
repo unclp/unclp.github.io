@@ -1,12 +1,22 @@
-name: UPA-QRE-001 quality gates (non-deploying)
+name: UPA-QRE-003 editorial quality gates (non-deploying)
 
 on:
-  push:
-    branches:
-      - feature/upa-qre-001
   pull_request:
     branches:
       - main
+    paths:
+      - .github/workflows/upa-qre-001-quality.yml
+      - scripts/**
+      - tests/**
+      - requirements-phase1.txt
+      - index.html
+      - en/index.html
+      - fr/index.html
+      - nl/index.html
+      - publikationen/statement-of-purpose-de.pdf
+      - traffic.js
+      - .github/workflows/upa-wta-001-browser.yml
+      - docs/SEO_GOVERNANCE_STANDARD.md
 
 permissions:
   contents: read
@@ -16,15 +26,32 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Run Phase 1 diagnostics
-        run: python scripts/phase1_diagnostics.py --root .
+        env:
+          UPA_QRE_EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          UPA_QRE_HEAD_SHA: ${{ github.sha }}
+        run: |
+          base_sha="$UPA_QRE_EVENT_BASE_SHA"
+          if [[ "$base_sha" =~ ^0+$ ]]; then
+            base_sha="$(git rev-parse refs/remotes/origin/main)"
+          fi
+          python scripts/phase1_diagnostics.py --root . --base-sha "$base_sha" --head-sha "$UPA_QRE_HEAD_SHA"
       - name: Run static quality gates
-        run: python scripts/quality_validator.py --root .
+        env:
+          UPA_QRE_EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          UPA_QRE_HEAD_SHA: ${{ github.sha }}
+        run: |
+          base_sha="$UPA_QRE_EVENT_BASE_SHA"
+          if [[ "$base_sha" =~ ^0+$ ]]; then
+            base_sha="$(git rev-parse refs/remotes/origin/main)"
+          fi
+          python scripts/quality_validator.py --root . --base-sha "$base_sha" --head-sha "$UPA_QRE_HEAD_SHA"

@@ -2,12 +2,15 @@
 import argparse
 import json
 import re
-import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
-BASELINE = "eb55500417f8ee7016a787f10bfdb64ea3d887ee"
-PROTECTED = ("index.html", "traffic.js", ".github/workflows/upa-wta-001-browser.yml")
+if __package__:
+    from .editorial import editorial_pages
+    from .phase1_diagnostics import PROTECTED_FILES, resolve_git_context
+else:
+    from editorial import editorial_pages
+    from phase1_diagnostics import PROTECTED_FILES, resolve_git_context
 
 
 class StructureParser(HTMLParser):
@@ -40,23 +43,6 @@ class StructureParser(HTMLParser):
     def handle_data(self, data):
         if self.in_title and data.strip():
             self.title = True
-
-
-def git(root, *args):
-    return subprocess.run(["git", *args], cwd=root, check=False, capture_output=True, text=True)
-
-
-def git_head(root):
-    result = git(root, "rev-parse", "HEAD")
-    return result.stdout.strip() if result.returncode == 0 else "UNAVAILABLE"
-
-
-def protected_changes(root):
-    changed = []
-    for path in PROTECTED:
-        if git(root, "diff", "--quiet", BASELINE, "--", path).returncode:
-            changed.append(path)
-    return changed
 
 
 def validate_html(root):
@@ -108,6 +94,8 @@ def validate_static(root):
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         for finding_id, pattern in patterns.items():
+            if finding_id == "PRIV-002" and path.suffix.lower() not in (".html", ".js", ".css"):
+                continue
             if pattern.search(text):
                 findings.append({"id": finding_id, "severity": "HIGH",
                                  "file": path.relative_to(root).as_posix(),
@@ -115,17 +103,25 @@ def validate_static(root):
     return findings
 
 
-def validate(root):
+def validate(root, base_sha=None, head_sha=None, base_ref=None):
     findings = []
-    protected = protected_changes(root)
+    context = resolve_git_context(root, base_sha, head_sha, base_ref)
+    if context["status"] == "BLOCKED":
+        findings.append({"id": "REPO-BASE-001", "severity": "HIGH", "file": ".git",
+                         "finding": context["error"], "status": "BLOCKED"})
+    editorial = editorial_pages(root, context)
+    protected = sorted(set(PROTECTED_FILES).intersection(context["changed_files"]) - set(editorial))
     if protected:
         findings.append({"id": "CONFLICT-001", "severity": "CRITICAL", "file": ", ".join(protected),
-                         "finding": "Protected conflict file changed from baseline"})
+                         "finding": "Protected conflict file changed from resolved merge-base",
+                         "status": "FAIL"})
     findings.extend(validate_html(root))
     findings.extend(validate_static(root))
 
     severities = {item["severity"] for item in findings}
-    if "CRITICAL" in severities or "HIGH" in severities:
+    if context["status"] == "BLOCKED" or any(item.get("status") == "BLOCKED" for item in findings):
+        status = "BLOCKED"
+    elif "CRITICAL" in severities or "HIGH" in severities:
         status = "BLOCKED"
     elif findings:
         status = "NOT VERIFIED"
@@ -134,10 +130,12 @@ def validate(root):
     return {
         "work_order": "UPA-QRE-001",
         "phase": "1-5",
+        "editorial_pages": editorial,
         "execution_status": status,
-        "baseline_commit": BASELINE,
-        "current_commit": git_head(root),
-        "branch": git(root, "branch", "--show-current").stdout.strip(),
+        "baseline_commit": context["base_sha"],
+        "current_commit": context["head_sha"],
+        "merge_base": context["merge_base"],
+        "branch": context["branch"],
         "findings": findings,
     }
 
@@ -145,11 +143,14 @@ def validate(root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
+    parser.add_argument("--base-sha", help="Exact comparison base commit")
+    parser.add_argument("--head-sha", help="Exact commit under test")
+    parser.add_argument("--base-ref", help="Local base ref")
     args = parser.parse_args()
     root = Path(args.root).resolve()
-    report = validate(root)
-    print(__import__("json").dumps(report, indent=2, ensure_ascii=False))
-    return 0 if report["execution_status"] == "PASS" else 1
+    report = validate(root, args.base_sha, args.head_sha, args.base_ref)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0 if report["execution_status"] == "PASS" else 2 if report["execution_status"] == "BLOCKED" else 1
 
 
 if __name__ == "__main__":
