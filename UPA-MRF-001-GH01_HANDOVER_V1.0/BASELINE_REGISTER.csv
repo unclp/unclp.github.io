@@ -1,0 +1,8 @@
+item,value,status,evidence
+repository,unclp/unclp.github.io,VERIFIED,GitHub repo view
+base_branch,main,VERIFIED,defaultBranchRef
+base_sha,e4737b23a9f6034885bf43878d5b39101f87830b,VERIFIED,gh pr/base metadata and git
+current_branch,unclp-enterprise-merge-readiness,VERIFIED,git status
+local_ignore_rule,private-upgrade/,APPLIED,git check-ignore
+no_remote_merge,true,VERIFIED,no gh pr merge invoked
+no_deployment,true,VERIFIED,no deploy invoked

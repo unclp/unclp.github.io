@@ -1,0 +1,17 @@
+local_gate,enterprise_gate,status,mapping_evidence
+Baseline,MRG-01,PASS,Live main SHA and PR SHA verified
+Sources,MRG-02,BLOCKED,Original source registers missing
+Scope,MRG-03,PASS,Read-only plus local edits only
+Function,MRG-04,REMEDIATION_REQUIRED,PR17 test failures
+Regression,MRG-05,FAIL,PR17 two regressions
+CI,MRG-06,NOT_VERIFIED,Hosted failures and local run gaps
+Security,MRG-07,BLOCKED,Secret and protection evidence incomplete
+Privacy,MRG-08,BLOCKED,PR13 privacy/DPA evidence incomplete
+Confidentiality,MRG-09,BLOCKED,Human decision pending
+Dependencies,MRG-10,PASS,Local merge sequence verified
+Documentation,MRG-11,NOT_VERIFIED,Inconsistent PR17 claim
+Resources,MRG-12,PASS,No paid resource activated
+Merge simulation,MRG-13,PASS,No conflicts
+Rollback,MRG-14,PASS,Revert-only plan
+Independent validation,MRG-15,NOT_VERIFIED,External reviewer pending
+Human approval,MRG-16,BLOCKED,Not granted
