@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/upa-qre-001
+      - main
   pull_request:
     branches:
       - main

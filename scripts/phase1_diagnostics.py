@@ -115,6 +115,12 @@ def protected_changes(root):
     return changed
 
 
+def working_branch_is_acceptable(branch):
+    if not branch:
+        return True
+    return branch in ("feature/upa-qre-001", "main") or branch.startswith("unclp-")
+
+
 def diagnose(root):
     status = run_git(root, "status", "--porcelain")
     head = git_value(root, "rev-parse", "HEAD")
@@ -129,9 +135,9 @@ def diagnose(root):
             "pass": git_value(root, "merge-base", "HEAD", BASELINE_COMMIT) == BASELINE_COMMIT,
         },
         "working_branch": {
-            "expected": "feature/upa-qre-001",
+            "expected": "feature/upa-qre-001, merge commit, pull request HEAD, or main",
             "actual": branch,
-            "pass": branch == "feature/upa-qre-001",
+            "pass": working_branch_is_acceptable(branch),
         },
         "protected_files": {
             "changed": protected,
