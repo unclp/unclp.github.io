@@ -1,0 +1,10 @@
+Risk_ID,Category,Risk,Severity,Probability,Status,Mitigation,Decision_or_Escalation
+RISK-001,Governance,Original enterprise documents are unavailable,HIGH,HIGH,BLOCKED,Supply and verify originals before architecture decisions,Human owner
+RISK-002,Traceability,722 Service IDs cannot be mapped,CRITICAL,HIGH,BLOCKED,Create source mapping only after source list is available,Documentation authority
+RISK-003,Release,Website production can be changed by merge or push,HIGH,MEDIUM,CONTROLLED,No shared-page edits or deployment in this worktree,Human release authority
+RISK-004,Conflicts,PR #13 and PR #1 may overlap shared index.html,HIGH,HIGH,OPEN,Preserve external dependencies and reconcile only after approval,PR/release owners
+RISK-005,Market,Search interest is not the same as paid demand,HIGH,HIGH,OPEN,Use source register and explicit evidence classes,Market owner
+RISK-006,Security,Desktop/customer/tenant isolation is unimplemented,CRITICAL,HIGH,OPEN,Complete threat model and design only after architecture decision,Security owner
+RISK-007,Economics,Credit/pricing model could create uncontrolled costs,CRITICAL,MEDIUM,OPEN,No billing implementation or paid API activation,Human approval
+RISK-008,Evidence,Static validator may be mistaken for compliance evidence,HIGH,HIGH,OPEN,Keep evidence classes and limitations explicit,QA/security owner
+RISK-009,Operations,Desktop availability may be incorrectly coupled to remote processes,HIGH,MEDIUM,OPEN,Define separate client and execution deployment boundaries,Architecture owner

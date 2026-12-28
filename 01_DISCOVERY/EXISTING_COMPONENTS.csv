@@ -1,0 +1,12 @@
+Component_ID,Name,Location,Current_State,Reusable_As,Reuse_Level,Dependency,Security_Note,Evidence_Status,Decision_Required
+COMP-001,Multilingual Website,index.html/en/index.html/fr/index.html/nl/index.html,IMPLEMENTED,Presentation/Discovery/Customer Journey,HIGH,Static hosting,Public data only,VERIFIED,No production edit
+COMP-002,Consulting Route,route.js,index.html,Customer Journey Stage Router,MEDIUM,DOM/browser,No backend or tenant boundary,VERIFIED,Confirm existing six-stage mapping
+COMP-003,Theme Preferences,prefs.js,IMPLEMENTED,Customer Preference Pattern,MEDIUM,localStorage,Browser-only data,VERIFIED,No secret storage
+COMP-004,Motion System,app.js/winter.js/style.css/winter.css,IMPLEMENTED,Motion/Accessibility Pattern,HIGH,DOM/device APIs,Respect reduced motion,VERIFIED,Formal motion master unavailable
+COMP-005,Publication Catalog,library.js,IMPLEMENTED,Knowledge Catalog,MEDIUM,Static DOM,Public content only,VERIFIED,Adaptation not yet approved
+COMP-006,Credential Viewer,proofs.js,IMPLEMENTED,Evidence Viewer,MEDIUM,Static PDFs/images,No independent verification claim,VERIFIED,Formal evidence standards unavailable
+COMP-007,Quality Diagnostics,scripts/phase1_diagnostics.py,IMPLEMENTED,Static Repository Evidence Engine,HIGH,Git/Python,Read-only,VERIFIED,Scope is repository quality only
+COMP-008,Quality Validator,scripts/quality_validator.py,IMPLEMENTED,Policy/Evidence Validator,HIGH,Python standard library,Static signatures only,VERIFIED,Not a security/compliance certification
+COMP-009,Quality CI,.github/workflows/upa-qre-001-quality.yml,IMPLEMENTED,CI Gate Pattern,HIGH,GitHub Actions,read-only token,VERIFIED,Rulesets and live validation remain unknown
+COMP-010,KI Expedition,ki-expedition.html,IMPLEMENTED,Training/Assessment Prototype,MEDIUM,Static JS,Synthetic/voluntary exercise only,VERIFIED,Competency scoring is not certification
+COMP-011,Knowledge Control,wissenskontrolle.html,IMPLEMENTED,Learning/Knowledge Assessment,MEDIUM,Static JS,Not a competence result,VERIFIED,No formal knowledge standard mapping

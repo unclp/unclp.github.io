@@ -1,0 +1,10 @@
+Reference_ID,Source_ID,Current_State,Target_State,Adaptation_Potential,Fusion_Potential,Dependency_Level,Business_Impact,Implementation_Effort,Operational_Cost,Security_Risk,Evidence_Status,Recommended_Release,Decision_Required
+ADP-001,COMP-007,Repository static quality diagnostics,Reusable evidence engine for controlled checks,HIGH,HIGH,LOW,HIGH,LOW,LOW,LOW,VERIFIED,REVIEW_ONLY,HUMAN_APPROACH_APPROVAL
+ADP-002,COMP-008,Static policy validator,Modular policy/evidence validation runner,HIGH,HIGH,MEDIUM,HIGH,MEDIUM,LOW,MEDIUM,VERIFIED,ISOLATED_PILOT_AFTER_APPROVAL,SECURITY_SCOPE_APPROVAL
+ADP-003,COMP-009,Read-only GitHub Actions quality workflow,Reusable CI quality gate,HIGH,MEDIUM,LOW,MEDIUM,LOW,LOW,LOW,VERIFIED,ISOLATED_PILOT_AFTER_APPROVAL,CI_OWNER_APPROVAL
+ADP-004,COMP-002,Six-step website consulting route,Customer journey/compound selection workflow,HIGH,HIGH,HIGH,HIGH,MEDIUM,MEDIUM,MEDIUM,VERIFIED,NO_COMMERCIAL_RELEASE_WITHOUT_APPROVAL,UX_AND_PORTFOLIO_APPROVAL
+ADP-005,COMP-001,Multilingual static website,Service/compound discovery and evidence presentation,HIGH,HIGH,HIGH,HIGH,MEDIUM,LOW,MEDIUM,VERIFIED,NO_PRODUCTION_CHANGE,WEBSITE_RELEASE_APPROVAL
+ADP-006,COMP-004,Marketing and editorial motion system,Accessible desktop/theme motion foundation,MEDIUM,MEDIUM,HIGH,MEDIUM,HIGH,MEDIUM,MEDIUM,PARTIAL,DEFER,DESKTOP_TECHNOLOGY_APPROVAL
+ADP-007,COMP-005,Static publication filter,Knowledge service/catalog module,HIGH,HIGH,MEDIUM,MEDIUM,MEDIUM,LOW,LOW,VERIFIED,AFTER_REGISTRY_DECISION,DATA_AUTHORITY_APPROVAL
+ADP-008,COMP-006,Static evidence viewer,Evidence chain viewer and export,MEDIUM,HIGH,HIGH,HIGH,HIGH,MEDIUM,HIGH,PARTIAL,AFTER_EVIDENCE_STANDARD_APPROVAL,EVIDENCE_STANDARD_APPROVAL
+ADP-009,UPA-WO-MSE-001,Missing enterprise inventories,Consolidated traceability catalog,UNKNOWN,UNKNOWN,CRITICAL,HIGH,HIGH,HIGH,HIGH,REPORTED,BLOCKED,ORIGINAL_SOURCE_SUPPLY

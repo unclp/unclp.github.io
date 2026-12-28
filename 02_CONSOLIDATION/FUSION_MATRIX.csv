@@ -1,0 +1,5 @@
+Fusion_ID,Components,Potential,Dependency,Customer_Value,Maintenance_Impact,Security_Impact,Status,Required_Action
+FUS-001,COMP-007+COMP-008+COMP-009,Reusable non-deploying validation compound,HIGH,MEDIUM,LOW,MEDIUM,PROPOSED,Map to formal Quality Gates
+FUS-002,COMP-001+COMP-002+COMP-005,Discovery-to-knowledge customer journey,HIGH,MEDIUM,MEDIUM,LOW,PROPOSED,Preserve website; isolated mockup only
+FUS-003,COMP-006+Evidence Engine,Performance evidence viewer,HIGH,HIGH,HIGH,HIGH,PROPOSED,Requires evidence standard and independent verification model
+FUS-004,Quality+Website+Desktop,Control Center quality/reporting surface,HIGH,CRITICAL,HIGH,HIGH,ASSUMPTION,Blocked until desktop ADR and security architecture

@@ -1,0 +1,7 @@
+Rank,Work_Package,Reference_ID,Business_Impact,Market_Demand,Reuse,Architecture_Enablement,Customer_Value,Evidence,Resource_Efficiency,Security_Risk,Overall_Score_Status,Decision_Status
+1,Supply/verify original source register,ADP-009,5,0,5,5,5,5,5,CRITICAL,BLOCKED_SCORE_MARKED,APPROVAL_REQUIRED
+2,Confirm WF-01 and enterprise pilot,DEC-002,5,0,3,5,5,3,5,CRITICAL,PARTIAL,BLOCKED
+3,Map 722 IDs and 640 acceptance records,DEC-003,5,0,5,5,5,5,5,CRITICAL,PARTIAL,BLOCKED
+4,Create market evidence register,Market data gaps,3,5,2,3,4,5,5,MEDIUM,PARTIAL,APPROVAL_REQUIRED
+5,Map existing QRE package to twelve gates,ADP-001-3,4,1,5,5,3,5,5,MEDIUM,PROPOSED,REVIEW_REQUIRED
+6,Define Desktop/Control Center ADR,COMP-001-009,5,3,4,5,5,3,3,HIGH,PARTIAL,APPROVAL_REQUIRED

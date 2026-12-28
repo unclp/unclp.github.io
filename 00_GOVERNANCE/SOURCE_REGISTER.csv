@@ -1,0 +1,17 @@
+Source_ID,Document_ID,Title,Location,Type,Availability,Authority_Status,Evidence_Status,Notes
+SRC-001,UPA-WO-MSE-001,Modular Service Ecosystem Work Order,Conversation payload,Work Order,AVAILABLE,PROVIDED_BY_REQUEST,REPORTED,Authoritativeness and formal owner are human-reviewed fields not yet confirmed
+SRC-002,UPA-QRE-001,UPA QRE Repository Assessment,docs/UPA-QRE-001_*.md,Project Documentation,AVAILABLE,PARTIAL_REFERENCE,VERIFIED,Quality evidence package and known gaps
+SRC-003,QG-01-QG-12,QRE Quality Gate Mapping,docs/UPA-QRE-001_RELEASE_READINESS.md,Quality Evidence,AVAILABLE,PARTIAL_REFERENCE,REPORTED,Existing QRE Gate identifiers only; not evidence for the separate enterprise 12-gate set
+SRC-004,UPA-EOA-001,Enterprise Operating Architecture,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,Not available in inspected repository
+SRC-005,UPA-EDP-001,Enterprise Documentation Package,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,No open 640-abnahme evidence package found
+SRC-006,UPA-PDA-001,Project Discovery and Alignment Framework,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,Not available in inspected repository
+SRC-007,UNCLPI-STRAT-002,Executive Master,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,Not available in inspected repository
+SRC-008,WF-01,Enterprise Pilot Definition,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,May not be confused with the proposed SEO pilot
+SRC-009,CI-722,Original 722 Service IDs,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,No source data available
+SRC-010,CP-81,81 Derived Projects,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,No source data available
+SRC-011,PT-09,Nine Portfolio Topics,NOT FOUND,Reference List,PARTIAL,UNVERIFIED,ASSUMPTION,Only summary in work order
+SRC-012,WEBSITE-MASTER-V6,Website Master V6,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,Not available in inspected repository
+SRC-013,WEBSITE-MASTER-V7,Website Master V7,NOT FOUND,Required Source,DATA GAP,UNVERIFIED,BLOCKED,Repository may represent a later/current static state but version identity is unverified
+SRC-014,MOTION-CONCEPT,Motion Foundation,app.js/winter.js/style.css/winter.css,Implementation,AVAILABLE,PARTIAL_REFERENCE,VERIFIED,Components exist; formal master source is not available
+SRC-015,CORPORATE-ID,Corporate Identity,style.css/assets/index.html,Implementation,AVAILABLE,PARTIAL_REFERENCE,VERIFIED,Visual implementation exists; formal source package is not available
+SRC-016,SEO-INTELLIGENCE,SEO Evidence and Configuration,robots.txt/sitemap.xml/index.html,Implementation,AVAILABLE,PARTIAL_REFERENCE,VERIFIED,Static implementation and limitations are identifiable
