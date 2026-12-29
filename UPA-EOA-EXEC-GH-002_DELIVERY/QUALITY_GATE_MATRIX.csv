@@ -1,0 +1,9 @@
+gate,isolated fix status,evidence,limitation
+G01 Base Integrity,PASS,explicit SHA resolution; full-history checkout,merge-base unavailable in external checkout remains BLOCKED
+G02 Functional Correctness,PARTIAL,7 unit tests pass,only diagnostic and static behavior tested
+G03 Regression Safety,PASS,focused unit suite including detached explicit SHA context,live browser not run
+G04 Security and Privacy,NOT_VERIFIED,no secrets added; PR13 privacy/activation remains blocked,no independent privacy review
+G05 CI Reproducibility,PASS,workflow passes base/head and fetch-depth 0,GitHub hosted rerun not performed in this turn
+G06 Documentation and Traceability,PASS,this delivery registers baseline PR and evidence,historical sources remain missing
+G07 Independent Verifiability,NOT_VERIFIED,reproducible commands and artifacts supplied,independent run pending
+G08 Release Governance,BLOCKED,no merge or deployment authority,founder and human acceptance required

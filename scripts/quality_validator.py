@@ -6,8 +6,12 @@ import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
-BASELINE = "eb55500417f8ee7016a787f10bfdb64ea3d887ee"
-PROTECTED = ("index.html", "traffic.js", ".github/workflows/upa-wta-001-browser.yml")
+try:
+    from .phase1_diagnostics import PROTECTED_FILES, resolve_git_context
+except ImportError:
+    from phase1_diagnostics import PROTECTED_FILES, resolve_git_context
+
+BASELINE = "e4737b23a9f6034885bf43878d5b39101f87830b"
 
 
 class StructureParser(HTMLParser):
@@ -51,12 +55,8 @@ def git_head(root):
     return result.stdout.strip() if result.returncode == 0 else "UNAVAILABLE"
 
 
-def protected_changes(root):
-    changed = []
-    for path in PROTECTED:
-        if git(root, "diff", "--quiet", BASELINE, "--", path).returncode:
-            changed.append(path)
-    return changed
+def protected_changes(context):
+    return sorted(set(PROTECTED_FILES).intersection(context["changed_files"]))
 
 
 def validate_html(root):
@@ -115,9 +115,13 @@ def validate_static(root):
     return findings
 
 
-def validate(root):
+def validate(root, base_sha=None, head_sha=None, base_ref=None):
     findings = []
-    protected = protected_changes(root)
+    context = resolve_git_context(root, base_sha, head_sha, base_ref)
+    protected = protected_changes(context)
+    if context["status"] == "BLOCKED":
+        findings.append({"id": "REPO-BASE-001", "severity": "HIGH", "file": ".git",
+                         "finding": context["error"], "status": "BLOCKED"})
     if protected:
         findings.append({"id": "CONFLICT-001", "severity": "CRITICAL", "file": ", ".join(protected),
                          "finding": "Protected conflict file changed from baseline"})
@@ -135,9 +139,9 @@ def validate(root):
         "work_order": "UPA-QRE-001",
         "phase": "1-5",
         "execution_status": status,
-        "baseline_commit": BASELINE,
-        "current_commit": git_head(root),
-        "branch": git(root, "branch", "--show-current").stdout.strip(),
+        "baseline_commit": context["base_sha"] or BASELINE,
+        "current_commit": context["head_sha"] or git_head(root),
+        "branch": context["branch"],
         "findings": findings,
     }
 
@@ -145,9 +149,12 @@ def validate(root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
+    parser.add_argument("--base-sha", help="Explicit base commit SHA")
+    parser.add_argument("--head-sha", help="Explicit head commit SHA")
+    parser.add_argument("--base-ref", help="Explicit base ref")
     args = parser.parse_args()
     root = Path(args.root).resolve()
-    report = validate(root)
+    report = validate(root, args.base_sha, args.head_sha, args.base_ref)
     print(__import__("json").dumps(report, indent=2, ensure_ascii=False))
     return 0 if report["execution_status"] == "PASS" else 1
 

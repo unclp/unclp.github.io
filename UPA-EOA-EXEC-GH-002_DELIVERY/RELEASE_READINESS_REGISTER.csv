@@ -1,0 +1,6 @@
+development,fulfilled,open_requirements,rest_work,independent_validation,human_acceptance,release_blocker
+quality CI hardening,base/head/shallow-history fix,PR event regression proof,rerun on hosted CI,external reviewer required,founder no merge decision,not released
+editorial PR17,quality workflow and isolation,editorial test details,human copy/content approval,independent editor review,required,no merge
+analytics PR13,inert draft and browser acceptance,privacy transfer and activation evidence,Cloudflare D1 final review,independent privacy/security review,founder required,no activation
+enterprise docs PR18-21,decision and evidence structure,canonical missing sources,consolidate duplicate registers,independent source review,founder required,no merge
+private upgrade PR20,ignore rule,prototype exclusion proof,hosted check-ignore verification,independent repository review,founder optional per governance,no merge
