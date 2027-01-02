@@ -1,0 +1,9 @@
+PR,target_or_work_order,base,head,status,review,CI,overlap,conflicts,decision,recommended_order,acceptance_gap
+13,UPA-WTA-001,e4737b23,9267cb842913c57887bce3b6064be9d39ffe9acd,DRAFT OPEN,no review,failing,protected site pages/analytics,files conflict with quality baseline,REWORK,after 20 and 16/privacy approval,privacy transfer activation human approval and live evidence
+16,UPA-QRE-002,e4737b23,334cb82160ac9942f9f707183b0f75c4dc2c52db,DRAFT OPEN,no review,passing,quality scripts/workflow,overlaps 17 and 22,KEEP,first,independent review of CI hardening
+17,UPA-QRE-003,e4737b23,c75e575f1ef68ef64a5060aa13b0b023ca4d2e21,OPEN,no review,passing,quality scripts/workflow/editorial,overlaps 16 and 22,CONSOLIDATE,after 16,verify two editorial cases and human content approval
+18,UPA-EOA pre-consolidation,e4737b23,f485923204677f99fdbbe3eedcd09ab252114797,OPEN,no review,failing,docs and decision package,missing source evidence,KEEP_PENDING_SOURCE,after source verification,historical 26-position sources missing
+19,modular service ecosystem,e4737b23,efff4adcd6e2232f70d22ec524f419a332a2a776,OPEN,no review,failing,docs,source 722-ID and 640 acceptance gaps,BLOCKED,after 18 source review,722-ID and 640 evidence missing
+20,private upgrade protection,e4737b23,300cfa0d884f3d6183a92b9fb75f02be92710aa1,OPEN,no review,failing,.gitignore only,low overlap,CLEAR small change,independent first,verify ignore rule and content exclusion
+21,UPA-MRF-001,e4737b23,c735f22bdc8f001c9a1fa89a67dc17b210eeac11,OPEN,no review,failing,26 delivery and ZIP,hands off correction patches; overlaps 18/19,CONSOLIDATE,after 18/19 substantiation,remove duplicated evidence and get independent approval
+22,quality diagnostic remediation,e4737b23,86bde8edadfe61f0111e14e6bbb5923d2d81f090,OPEN,no review,failing,branch logic only,overlaps 16 and 17,SUPERSEDE by robust fix,after 16; not merge-ready alone,replace with full base/head/fetch-depth fix

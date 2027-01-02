@@ -1,0 +1,6 @@
+work_package,start_time,end_time,execution_instance,model,reasoning_effort,test_count,ci_runs_relevant,changed_files,artifacts,consumption,cost,reused_evidence
+WP00,2026-12-29T16:24:33+01:00,2026-12-29T16:31:00+01:00 approximate,GitHub Copilot,Auto,NOT_AVAILABLE,0,0,0,baseline evidence,NOT_AVAILABLE,NOT_AVAILABLE,git and gh baseline
+WP01,2026-12-29T16:31:00+01:00 approximate,2026-12-29T16:45:00+01:00 approximate,GitHub Copilot,Auto,NOT_AVAILABLE,7 unit tests,8 PRs reviewed; 6 failed latest quality runs,0,PR evidence,NOT_AVAILABLE,NOT_AVAILABLE,existing PR and CI evidence
+WP02,2026-12-29T16:45:00+01:00 approximate,2026-12-29T16:50:00+01:00 approximate,GitHub Copilot,Auto,NOT_AVAILABLE,0,0,0,consolidation matrix,NOT_AVAILABLE,NOT_AVAILABLE,PR16/17/22 overlap evidence
+WP03,2026-12-29T16:50:00+01:00 approximate,2026-12-29T16:55:00+01:00 approximate,GitHub Copilot,Auto,NOT_AVAILABLE,7 unit tests,0 hosted reruns,3 implementation files,quality evidence,NOT_AVAILABLE,NOT_AVAILABLE,PR16 CI hardening
+WP04,2026-12-29T16:55:00+01:00 approximate,2026-12-29T17:05:00+01:00 approximate,GitHub Copilot,Auto,NOT_AVAILABLE,0,0,12 delivery files,delivery registers,NOT_AVAILABLE,NOT_AVAILABLE,existing repository docs

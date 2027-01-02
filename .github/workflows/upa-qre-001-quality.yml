@@ -19,12 +19,29 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Run Phase 1 diagnostics
-        run: python scripts/phase1_diagnostics.py --root .
+        env:
+          UPA_QRE_EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          UPA_QRE_HEAD_SHA: ${{ github.sha }}
+        run: |
+          base_sha="$UPA_QRE_EVENT_BASE_SHA"
+          if [[ "$base_sha" =~ ^0+$ ]]; then
+            base_sha="$(git rev-parse refs/remotes/origin/main)"
+          fi
+          python scripts/phase1_diagnostics.py --root . --base-sha "$base_sha" --head-sha "$UPA_QRE_HEAD_SHA"
       - name: Run static quality gates
-        run: python scripts/quality_validator.py --root .
+        env:
+          UPA_QRE_EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          UPA_QRE_HEAD_SHA: ${{ github.sha }}
+        run: |
+          base_sha="$UPA_QRE_EVENT_BASE_SHA"
+          if [[ "$base_sha" =~ ^0+$ ]]; then
+            base_sha="$(git rev-parse refs/remotes/origin/main)"
+          fi
+          python scripts/quality_validator.py --root . --base-sha "$base_sha" --head-sha "$UPA_QRE_HEAD_SHA"

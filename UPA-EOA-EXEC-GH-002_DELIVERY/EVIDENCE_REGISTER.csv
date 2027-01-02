@@ -1,0 +1,10 @@
+evidence_id,source,status,used_for
+EV-001,git rev-parse HEAD e4737b23a9f6034885bf43878d5b39101f87830b,VERIFIED,baseline
+EV-002,gh pr list open PR13 16 17 18 19 20 21 22,VERIFIED,current PR status
+EV-003,GitHub quality runs for PR13 18 19 20 21 22,VERIFIED,failed-check diagnosis
+EV-004,PR16 source and workflow inspection,VERIFIED,root-cause remediation pattern
+EV-005,local unittest suite 7 tests,VERIFIED,agent-owned test evidence
+EV-006,local phase1 diagnostics explicit SHA,PASS,CI-context evidence
+EV-007,local static quality validator explicit SHA,PASS,static evidence
+EV-008,PR13 comment 21.12.2026,NOT_INDEPENDENT,analytics acceptance evidence
+EV-009,missing 722-ID/640 acceptance sources,BLOCKED,PR19 and portfolio evidence

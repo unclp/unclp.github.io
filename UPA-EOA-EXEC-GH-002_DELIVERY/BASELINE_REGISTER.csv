@@ -1,0 +1,7 @@
+item,commit_or_branch,status,evidence
+repository,unclp/unclp.github.io,verified,git remote origin
+baseline_commit,e4737b23a9f6034885bf43878d5b39101f87830b,verified,git rev-parse HEAD
+historical_reference,e4737b23a9f6034885bf43878d5b39101f87830b,adopted_after_verification,current HEAD at execution start
+execution_branch,unclp-repo-quality-recovery,created_by_session,isolated worktree branch
+worktree_status,clean,verified_before_changes,git status --short --branch
+repository_visibility,public,verified_by_user-authorized GitHub remote,NOT_CHANGE_AUTHORIZED

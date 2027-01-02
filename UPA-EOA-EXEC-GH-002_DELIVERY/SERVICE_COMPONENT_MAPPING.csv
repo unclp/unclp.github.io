@@ -1,0 +1,5 @@
+existing_service_or_component_id,repository_component,work_order,verified_overlap,reuse_assessment,dependency
+UPA-QRE-001,Phase 1 diagnostics and quality validator,UPA-QRE-001,quality and CI,high reusable after hosted independent validation,Git and CI event context
+UPA-QRE-002,CI hardening source,UPA-QRE-002,PR16,high reusable,actions checkout and explicit SHA data
+UPA-QRE-003,editorial validator,UPA-QRE-003,PR17,conditional,editorial source and human copy approval
+UPA-WTA-001,traffic and browser acceptance,UPA-WTA-001,PR13,blocked for activation,privacy and external provider
