@@ -5,10 +5,20 @@ from pathlib import Path
 from scripts.phase1_diagnostics import (
     inspect_sitemap,
     local_reference_exists,
+    working_branch_is_acceptable,
 )
 
 
 class Phase1DiagnosticsTests(unittest.TestCase):
+    def test_working_branch_accepts_feature_pr_and_main_checkouts(self):
+        self.assertTrue(working_branch_is_acceptable("feature/upa-qre-001"))
+        self.assertTrue(working_branch_is_acceptable(""))
+        self.assertTrue(working_branch_is_acceptable("main"))
+        self.assertTrue(working_branch_is_acceptable("unclp-remediate-merge-package"))
+
+    def test_working_branch_rejects_unrelated_named_branch(self):
+        self.assertFalse(working_branch_is_acceptable("feature/unrelated"))
+
     def test_local_reference_resolves_from_language_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
