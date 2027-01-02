@@ -1,0 +1,9 @@
+evidence_id,source,status,value
+E-001,gh pr list,VERIFIED,Open PR baseline
+E-002,git log,VERIFIED,e4737b23a9f6034885bf43878d5b39101f87830b
+E-003,PR16 unittest,VERIFIED,17/17
+E-004,PR17 unittest,BLOCKED,21/23 with 2 failures
+E-005,local merge simulation,VERIFIED,PR20/16/17/18/19/13 clean
+E-006,git check-ignore,VERIFIED,private-upgrade/ ignore
+E-007,PR18 static validator,VERIFIED,PASS
+E-008,PR19 static validator,VERIFIED,PASS

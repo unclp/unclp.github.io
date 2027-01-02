@@ -1,0 +1,6 @@
+source_id,required_by,status,owner_action
+ORIGINAL-RANKING-2026-12-26,PR18,BLOCKED,Provide authenticated source
+ORIGINAL-CODEX-REGISTER-2026-12-26,PR18,BLOCKED,Provide authenticated source
+HISTORICAL-GAP-2026-12-19,PR18,BLOCKED,Provide documented evidence
+SERVICE-ID-722-ORIGINAL,PR19,BLOCKED,Provide original 722-ID inventory
+EDP-640-ACCEPTANCE-ORIGINAL,PR19,BLOCKED,Provide 640 acceptance source

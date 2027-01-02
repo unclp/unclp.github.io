@@ -1,0 +1,7 @@
+repository_or_path,class,reason,action
+unclp/unclp.github.io,PUBLIC,Website and public repository,Business repository separation
+PR18 enterprise documents,INTERNAL_OR_CONFIDENTIAL,Strategy and governance register,Do not publish without decision
+PR19 ecosystem documents,INTERNAL_OR_CONFIDENTIAL,Service and architecture information,Do not publish without decision
+private-upgrade/,RESTRICTED,Private prototype source/local data,Ignore and separate private repository
+unclp/unclep-enterprise,PROPOSED_PRIVATE,Enterprise repository name only,No repository creation
+unclp/unclep-development,PROPOSED_PRIVATE,Development repository name only,No repository creation

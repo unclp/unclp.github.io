@@ -1,0 +1,7 @@
+id,severity,repository,pr,finding,required_decision
+F-001,HIGH,unclp/unclp.github.io,17,2 editorial tests fail,Fix validator and rerun all tests
+F-002,HIGH,unclp/unclp.github.io,18,Original 26-position/Codex sources unavailable,Supply authenticated originals
+F-003,HIGH,unclp/unclp.github.io,19,722 and 640 source evidence unavailable,Supply authenticated originals
+F-004,HIGH,unclp/unclp.github.io,13,Legal/DPA/D1/browser evidence incomplete,Human legal and technical approval
+F-005,MEDIUM,unclp/unclp.github.io,20,Ignore rule was missing in PR head,Accept local correction or apply equivalent
+F-006,MEDIUM,unclp/unclp.github.io,18/19,Internal documentation has no approved repository split,Approve public/private repository migration

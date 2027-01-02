@@ -1,0 +1,9 @@
+from,to,status,evidence
+PR16,PR17,REQUIRED,PR17 includes PR16 commits and explicitly states dependency
+PR16,PR13,RELATED,PR13 quality overlap and protected paths
+PR17,PR13,RELATED,PR17 workflow and protected-path checks overlap PR13
+PR18,PR19,RELATED,overlapping enterprise and service ecosystem evidence
+PR20,website,REQUIRED,Pages/public-repository protection
+Human-approval,PR13,REQUIRED,Consent analytics legal and activation gate
+Human-approval,PR18,REQUIRED,Original evidence and confidentiality decision
+Human-approval,PR19,REQUIRED,Source inventory and architecture decision
